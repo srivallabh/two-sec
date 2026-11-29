@@ -1,8 +1,17 @@
 name: Release
 
+# Two ways to make a release:
+# 1. Actions › Release › Run workflow, enter a version such as v0.2.0 and the branch to build.
+#    The workflow builds the APK, creates the tag and the GitHub release, and attaches the APK.
+# 2. Publish a release yourself under Releases. The workflow builds that tag and attaches the APK.
 on:
-  push:
-    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version tag, e.g. v0.2.0"
+        required: true
+  release:
+    types: [published]
 
 permissions:
   contents: write
@@ -10,6 +19,8 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.version }}
     steps:
       - uses: actions/checkout@v4
       # The app compares the release tag with its own versionName to decide whether to
@@ -27,11 +38,18 @@ jobs:
           java-version: 17
       - uses: gradle/actions/setup-gradle@v4
       - name: Build release APK
-        run: ./gradlew assembleRelease --no-daemon
-      - name: Publish GitHub release
+        run: |
+          ./gradlew assembleRelease --no-daemon
+          cp app/build/outputs/apk/release/app-release.apk "two-sec-${TAG}.apk"
+      - name: Create release
+        if: github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp app/build/outputs/apk/release/app-release.apk "two-sec-${GITHUB_REF_NAME}.apk"
-          gh release create "$GITHUB_REF_NAME" "two-sec-${GITHUB_REF_NAME}.apk" \
-            --title "two-sec ${GITHUB_REF_NAME}" --notes-file .github/release-notes.md
+          gh release create "$TAG" "two-sec-${TAG}.apk" --target "$GITHUB_SHA" \
+            --title "two-sec ${TAG}" --notes-file .github/release-notes.md
+      - name: Attach APK to published release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$TAG" "two-sec-${TAG}.apk" --clobber
