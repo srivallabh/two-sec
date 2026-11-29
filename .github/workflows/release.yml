@@ -1,8 +1,10 @@
 name: Release
 
+# Runs when a release is published on GitHub (Releases › Draft a new release, or the API).
+# Builds the APK from the release's tag and attaches it to that release.
 on:
-  push:
-    tags: ["v*"]
+  release:
+    types: [published]
 
 permissions:
   contents: write
@@ -19,10 +21,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - name: Build release APK
         run: ./gradlew assembleRelease --no-daemon
-      - name: Publish GitHub release
+      - name: Attach APK to the release
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
         run: |
-          cp app/build/outputs/apk/release/app-release.apk "two-sec-${GITHUB_REF_NAME}.apk"
-          gh release create "$GITHUB_REF_NAME" "two-sec-${GITHUB_REF_NAME}.apk" \
-            --title "two-sec ${GITHUB_REF_NAME}" --notes-file .github/release-notes.md
+          cp app/build/outputs/apk/release/app-release.apk "two-sec-${TAG}.apk"
+          gh release upload "$TAG" "two-sec-${TAG}.apk" --clobber
