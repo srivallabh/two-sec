@@ -52,6 +52,9 @@ You can download it from the run's artifacts.
    ```
    Or press ▶ Run in Android Studio with the phone selected.
    You can also copy the APK to the phone and open it, allowing "install unknown apps".
+   - **"App not installed"?** Play Protect is the usual cause. Play Store › profile ›
+     Play Protect › ⚙ › turn off *Scan apps with Play Protect*, install, then turn it back on.
+     Also make sure you extracted the APK from the downloaded zip first.
 3. Open two-sec, tap **Turn on**, and enable *two-sec app pause* under
    Accessibility › Installed/Downloaded apps.
    - **Switch greyed out?** On Android 13+, sideloaded apps can't turn on accessibility
