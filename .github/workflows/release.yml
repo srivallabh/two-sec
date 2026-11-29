@@ -28,8 +28,8 @@ jobs:
       - name: Check tag matches versionName
         run: |
           V=$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts)
-          if [ "v$V" != "$GITHUB_REF_NAME" ]; then
-            echo "::error::Tag $GITHUB_REF_NAME does not match versionName $V in app/build.gradle.kts"
+          if [ "v$V" != "$TAG" ]; then
+            echo "::error::Tag $TAG does not match versionName $V in app/build.gradle.kts"
             exit 1
           fi
       - uses: actions/setup-java@v4

@@ -100,10 +100,10 @@ hand once; updates are automatic after that.
 ### Publishing a release
 
 1. Bump `versionCode` and `versionName` in `app/build.gradle.kts` and merge to `main`.
-2. Tag that commit `v<versionName>` (for example `v0.3.1`) and push the tag, or create the
-   release from the GitHub UI with a new tag.
-3. The *Release* workflow builds the signed APK and publishes the GitHub release with it
-   attached. It fails if the tag doesn't match `versionName`, since phones compare the two.
+2. Either run **Actions › Release › Run workflow** with version `v<versionName>` (for example
+   `v0.3.1`), or publish a release under Releases with that tag.
+3. The *Release* workflow builds the signed APK and attaches it as `two-sec-<tag>.apk`. It
+   fails if the tag doesn't match `versionName`, since phones compare the two.
 
 ## How it works
 
