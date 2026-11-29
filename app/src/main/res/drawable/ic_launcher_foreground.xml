@@ -1,9 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- "Threshold": an open doorway with a small light waiting on the step. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
-    <path android:fillColor="#00000000" android:strokeColor="#F6F2EA" android:strokeWidth="4"
-        android:pathData="M54,30a24,24 0,1 1,0 48a24,24 0,1 1,0 -48z" />
-    <path android:fillColor="#F6F2EA" android:pathData="M45,46a5,5 0,1 1,0 10a5,5 0,1 1,0 -10z" />
-    <path android:fillColor="#F6F2EA" android:pathData="M63,52a5,5 0,1 1,0 10a5,5 0,1 1,0 -10z" />
+    <!-- doorway -->
+    <path android:fillColor="#2F7D74"
+        android:pathData="M37,74V49a17,17 0,0 1,34 0V74z" />
+    <!-- light on the threshold -->
+    <path android:fillColor="#F6F2EA"
+        android:pathData="M54,51.5a5.5,5.5 0,1 1,0 11a5.5,5.5 0,1 1,0 -11z" />
+    <!-- floor -->
+    <path android:strokeColor="#1B2430" android:strokeWidth="4.5"
+        android:strokeLineCap="round"
+        android:pathData="M32,74H76" />
 </vector>
