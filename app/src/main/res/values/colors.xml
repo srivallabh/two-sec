@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ink">#1B2430</color>
+    <color name="tide">#2F7D74</color>
+    <color name="tide_light">#BFE3DC</color>
+    <color name="sand">#F6F2EA</color>
+    <color name="dusk">#14202B</color>
+    <color name="dusk_text">#E9EEF2</color>
+    <color name="dusk_muted">#93A4B3</color>
+    <color name="breath">#5FB3A6</color>
+</resources>

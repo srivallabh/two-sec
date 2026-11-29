@@ -1,0 +1,72 @@
+package app.twosec
+
+import android.content.Context
+import android.content.SharedPreferences
+import java.time.LocalDate
+
+/** All app state lives in one SharedPreferences file, on the device only. */
+class Prefs(context: Context) {
+    private val sp: SharedPreferences =
+        context.applicationContext.getSharedPreferences("two_sec", Context.MODE_PRIVATE)
+
+    var guardedApps: Set<String>
+        get() = sp.getStringSet(KEY_APPS, emptySet())!!.toSet()
+        set(value) = sp.edit().putStringSet(KEY_APPS, value).apply()
+
+    /** How long the pause lasts before "Open" becomes available, in seconds. */
+    var pauseSeconds: Int
+        get() = sp.getInt(KEY_PAUSE, DEFAULT_PAUSE_SECONDS)
+        set(value) = sp.edit().putInt(KEY_PAUSE, value).apply()
+
+    /** After choosing "Open", the app can be used this long without another pause. */
+    var unlockMinutes: Int
+        get() = sp.getInt(KEY_UNLOCK, DEFAULT_UNLOCK_MINUTES)
+        set(value) = sp.edit().putInt(KEY_UNLOCK, value).apply()
+
+    var message: String
+        get() = sp.getString(KEY_MESSAGE, null)?.takeIf { it.isNotBlank() } ?: DEFAULT_MESSAGE
+        set(value) = sp.edit().putString(KEY_MESSAGE, value).apply()
+
+    var paused: Boolean
+        get() = sp.getBoolean(KEY_PAUSED_ALL, false)
+        set(value) = sp.edit().putBoolean(KEY_PAUSED_ALL, value).apply()
+
+    fun unlock(pkg: String) {
+        val until = System.currentTimeMillis() + unlockMinutes * 60_000L
+        sp.edit().putLong(KEY_UNLOCK_UNTIL + pkg, until).apply()
+    }
+
+    fun isUnlocked(pkg: String): Boolean =
+        System.currentTimeMillis() < sp.getLong(KEY_UNLOCK_UNTIL + pkg, 0L)
+
+    // --- Daily counters -------------------------------------------------------------------
+
+    private fun today() = LocalDate.now().toString()
+
+    fun recordAttempt(pkg: String): Int = bump("attempt:${today()}:$pkg")
+    fun recordGaveUp(pkg: String): Int = bump("gaveup:${today()}:$pkg")
+    fun attemptsToday(pkg: String) = sp.getInt("attempt:${today()}:$pkg", 0)
+    fun gaveUpToday(pkg: String) = sp.getInt("gaveup:${today()}:$pkg", 0)
+
+    fun totalAttemptsToday() = guardedApps.sumOf { attemptsToday(it) }
+    fun totalGaveUpToday() = guardedApps.sumOf { gaveUpToday(it) }
+
+    private fun bump(key: String): Int {
+        val next = sp.getInt(key, 0) + 1
+        sp.edit().putInt(key, next).apply()
+        return next
+    }
+
+    companion object {
+        const val DEFAULT_PAUSE_SECONDS = 6
+        const val DEFAULT_UNLOCK_MINUTES = 5
+        const val DEFAULT_MESSAGE = "Slow down. Breathe in, breathe out."
+
+        private const val KEY_APPS = "guarded_apps"
+        private const val KEY_PAUSE = "pause_seconds"
+        private const val KEY_UNLOCK = "unlock_minutes"
+        private const val KEY_MESSAGE = "message"
+        private const val KEY_PAUSED_ALL = "paused_all"
+        private const val KEY_UNLOCK_UNTIL = "unlock_until:"
+    }
+}

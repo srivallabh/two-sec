@@ -1,2 +1,79 @@
 # two-sec
-Ability to not open apps on android immediately. Help you focus back on your task, instead of distraction.
+
+A small Android app that puts a short breathing pause in front of the apps you choose.
+When you open one of them, two-sec shows a calm screen first. You breathe for a few
+seconds, see how many times you've reached for that app today, and then pick
+**I'll skip it** (back to the home screen) or **Open <app>**.
+
+Inspired by the idea behind one sec. This is original code and branding.
+
+## What's in v0.1
+
+| Feature | Where |
+| --- | --- |
+| Pick which apps to guard (search, chosen apps listed first) | `AppPickerActivity` |
+| Notice when a guarded app opens (Accessibility Service, foreground-app changes only) | `InterceptService` |
+| Breathing pause: growing/shrinking circle, countdown, attempts-today count | `PauseActivity` |
+| "Open" only appears after the pause ends; Back always means skip | `PauseActivity` |
+| Unlock window: after you continue, that app won't pause again for N minutes | `Prefs.unlock` |
+| Settings: pause length (2 to 30 s), unlock window (1 to 60 min), custom message | `SettingsActivity` |
+| Home screen: service status, today's stats, "take a break from guarding" switch | `MainActivity` |
+
+Everything is stored on the phone in SharedPreferences. There's no network permission.
+
+## Build
+
+You need **Android Studio** (Ladybug or newer) or a JDK 17+ with the Android SDK
+(platform 35, build-tools 34).
+
+**Android Studio:** File › Open, pick this folder, wait for Gradle sync, then
+Build › Build App Bundle(s) / APK(s) › Build APK(s).
+
+**Command line:**
+
+```sh
+./gradlew assembleDebug
+# APK: app/build/outputs/apk/debug/app-debug.apk
+```
+
+If Gradle can't find the SDK, create `local.properties` with
+`sdk.dir=/path/to/Android/Sdk` (Android Studio does this for you).
+
+Every push to GitHub also builds the APK in Actions (`.github/workflows/build.yml`).
+You can download it from the run's artifacts.
+
+## Install on your phone
+
+1. On the phone, turn on **Developer options** (Settings › About phone › tap
+   *Build number* 7 times), then turn on **USB debugging**.
+2. Plug the phone in and accept the prompt, then run:
+   ```sh
+   adb install -r app/build/outputs/apk/debug/app-debug.apk
+   ```
+   Or press ▶ Run in Android Studio with the phone selected.
+   You can also copy the APK to the phone and open it, allowing "install unknown apps".
+3. Open two-sec, tap **Turn on**, and enable *two-sec app pause* under
+   Accessibility › Installed/Downloaded apps.
+   - **Switch greyed out?** On Android 13+, sideloaded apps can't turn on accessibility
+     right away. Go to Settings › Apps › two-sec › ⋮ › **Allow restricted settings**, then try again.
+4. Tap **Choose apps**, tick a few, and open one of them to see the pause.
+
+Some phones (Xiaomi, Oppo, Samsung and others) stop background services to save battery.
+If the pause stops showing, set two-sec's battery use to *Unrestricted*.
+
+## How it works
+
+`InterceptService` listens for `TYPE_WINDOW_STATE_CHANGED` events. It remembers the
+last app in front and ignores the notification shade and keyboards. When the
+foreground app changes to a guarded one that isn't inside its unlock window, it logs an
+attempt and starts `PauseActivity` in its own task on top. Choosing **Open** starts an
+unlock window and relaunches the app. Choosing **I'll skip it** goes to the home screen.
+
+## Ideas for next versions
+
+- Other pause types: follow-a-dot, hold-still, type your reason for opening.
+- Delay that grows with each attempt in a day.
+- Ask "why are you opening this?" and log the answers.
+- Reminders after N minutes inside a guarded app.
+- Weekly stats chart.
+- Schedules (guard only during work hours).

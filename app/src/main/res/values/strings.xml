@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">two-sec</string>
+    <string name="service_label">two-sec app pause</string>
+    <string name="service_description">two-sec uses this to notice when you open an app you chose to guard, so it can show a short breathing pause first. It only reads which app is in front. It does not read screen content, and nothing leaves your phone.</string>
+
+    <string name="status_on">Guard is on</string>
+    <string name="status_on_body">Apps you choose below will pause before they open.</string>
+    <string name="status_off">Guard is off</string>
+    <string name="status_off_body">two-sec needs its accessibility service turned on to notice when a guarded app opens.</string>
+    <string name="status_enable">Turn on</string>
+    <string name="pause_all">Take a break from guarding</string>
+    <string name="stats_today">Today: %1$d opens paused, %2$d times you chose not to.</string>
+
+    <string name="guarded_apps">Guarded apps</string>
+    <string name="no_apps">No apps chosen yet.</string>
+    <string name="choose_apps">Choose apps</string>
+    <string name="settings">Settings</string>
+    <string name="row_detail">Today: %1$d tries, %2$d skipped</string>
+
+    <string name="a11y_dialog_title">Turn on the two-sec service</string>
+    <string name="a11y_dialog_body">On the next screen, open \"Installed apps\" or \"Downloaded apps\", pick two-sec, and turn it on.\n\nIf the switch is greyed out (Android 13 and newer), go to Settings › Apps › two-sec, tap the ⋮ menu, choose \"Allow restricted settings\", then try again.</string>
+    <string name="a11y_dialog_go">Open settings</string>
+
+    <string name="pick_apps_title">Choose apps</string>
+    <string name="search_apps">Search apps</string>
+
+    <string name="settings_title">Settings</string>
+    <string name="setting_pause">Pause length</string>
+    <string name="setting_pause_help">How long you breathe before you can continue.</string>
+    <string name="setting_unlock">Stay open for</string>
+    <string name="setting_unlock_help">After you choose to continue, the app won\'t pause again for this long.</string>
+    <string name="setting_message">Pause message</string>
+
+    <string name="pause_opening">Opening %1$s</string>
+    <string name="pause_breathe_in">Breathe in</string>
+    <string name="pause_breathe_out">Breathe out</string>
+    <string name="pause_still_want">Do you still want to go in?</string>
+    <string name="pause_back">I\'ll skip it</string>
+    <string name="pause_open">Open %1$s</string>
+    <string name="pause_first_today">First time opening %1$s today.</string>
+
+    <plurals name="pause_attempts_today">
+        <item quantity="one">You\'ve tried to open %2$s %1$d time today.</item>
+        <item quantity="other">You\'ve tried to open %2$s %1$d times today.</item>
+    </plurals>
+    <plurals name="seconds">
+        <item quantity="one">%d second</item>
+        <item quantity="other">%d seconds</item>
+    </plurals>
+    <plurals name="minutes">
+        <item quantity="one">%d minute</item>
+        <item quantity="other">%d minutes</item>
+    </plurals>
+</resources>
