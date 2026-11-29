@@ -1,6 +1,9 @@
 package app.twosec
 
+import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import android.view.LayoutInflater
@@ -28,11 +31,60 @@ class MainActivity : AppCompatActivity() {
         b.chooseAppsButton.setOnClickListener { startActivity(Intent(this, AppPickerActivity::class.java)) }
         b.settingsButton.setOnClickListener { startActivity(Intent(this, SettingsActivity::class.java)) }
         b.pauseAllSwitch.setOnCheckedChangeListener { _, checked -> prefs.paused = checked }
+        b.updateButton.setOnClickListener { startUpdate() }
+
+        Updater.ensureChannel(this)
+        UpdateWorker.schedule(this)
+        askForNotifications()
+        if (intent.getBooleanExtra(Updater.EXTRA_INSTALL, false)) startUpdate()
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        if (intent.getBooleanExtra(Updater.EXTRA_INSTALL, false)) startUpdate()
     }
 
     override fun onResume() {
         super.onResume()
+        Updater.uiVisible = true
         render()
+        renderUpdate()
+        // Look for a new release when the app is opened, at most every 15 minutes.
+        if (System.currentTimeMillis() - prefs.lastUpdateCheck > 15 * 60_000L) {
+            Updater.checkFromUi(this) { _, _ -> renderUpdate() }
+        }
+    }
+
+    override fun onPause() {
+        super.onPause()
+        Updater.uiVisible = false
+    }
+
+    private fun renderUpdate() {
+        val tag = Updater.knownAvailable(this)
+        b.updateCard.visibility = if (tag != null) View.VISIBLE else View.GONE
+        if (tag != null) {
+            b.updateText.text = getString(R.string.update_available, tag.removePrefix("v"))
+            b.updateButton.isEnabled = true
+        }
+    }
+
+    private fun startUpdate() {
+        Updater.clearNotification(this)
+        b.updateCard.visibility = View.VISIBLE
+        val started = Updater.installFromUi(this) { status, done ->
+            b.updateText.text = status
+            b.updateButton.isEnabled = done
+        }
+        if (!started) b.updateButton.isEnabled = true
+    }
+
+    /** Android 13+ needs permission before two-sec can tell you an update is ready. */
+    private fun askForNotifications() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU || prefs.askedNotifications) return
+        if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED) return
+        prefs.askedNotifications = true
+        requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1)
     }
 
     private fun render() {

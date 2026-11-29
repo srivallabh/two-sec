@@ -19,6 +19,8 @@ class InterceptService : AccessibilityService() {
 
     override fun onServiceConnected() {
         prefs = Prefs(this)
+        // Keeps update checks scheduled even if the app screen is never opened again.
+        UpdateWorker.schedule(this)
     }
 
     override fun onAccessibilityEvent(event: AccessibilityEvent) {

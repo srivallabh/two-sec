@@ -31,6 +31,34 @@ class Prefs(context: Context) {
         get() = sp.getBoolean(KEY_PAUSED_ALL, false)
         set(value) = sp.edit().putBoolean(KEY_PAUSED_ALL, value).apply()
 
+    // --- Updates ----------------------------------------------------------------------------
+
+    /** Install new versions from GitHub without asking first, where Android allows it. */
+    var autoUpdate: Boolean
+        get() = sp.getBoolean(KEY_AUTO_UPDATE, true)
+        set(value) = sp.edit().putBoolean(KEY_AUTO_UPDATE, value).apply()
+
+    var lastUpdateCheck: Long
+        get() = sp.getLong(KEY_LAST_CHECK, 0L)
+        set(value) = sp.edit().putLong(KEY_LAST_CHECK, value).apply()
+
+    /** Tag of a newer release found by the last check, or null. */
+    var availableTag: String?
+        get() = sp.getString(KEY_AVAILABLE, null)
+        set(value) = sp.edit().putString(KEY_AVAILABLE, value).apply()
+
+    var notifiedTag: String?
+        get() = sp.getString(KEY_NOTIFIED, null)
+        set(value) = sp.edit().putString(KEY_NOTIFIED, value).apply()
+
+    var autoTriedTag: String?
+        get() = sp.getString(KEY_AUTO_TRIED, null)
+        set(value) = sp.edit().putString(KEY_AUTO_TRIED, value).apply()
+
+    var askedNotifications: Boolean
+        get() = sp.getBoolean(KEY_ASKED_NOTIF, false)
+        set(value) = sp.edit().putBoolean(KEY_ASKED_NOTIF, value).apply()
+
     fun unlock(pkg: String) {
         val until = System.currentTimeMillis() + unlockMinutes * 60_000L
         sp.edit().putLong(KEY_UNLOCK_UNTIL + pkg, until).apply()
@@ -68,5 +96,11 @@ class Prefs(context: Context) {
         private const val KEY_MESSAGE = "message"
         private const val KEY_PAUSED_ALL = "paused_all"
         private const val KEY_UNLOCK_UNTIL = "unlock_until:"
+        private const val KEY_AUTO_UPDATE = "auto_update"
+        private const val KEY_LAST_CHECK = "last_update_check"
+        private const val KEY_AVAILABLE = "available_tag"
+        private const val KEY_NOTIFIED = "notified_tag"
+        private const val KEY_AUTO_TRIED = "auto_tried_tag"
+        private const val KEY_ASKED_NOTIF = "asked_notifications"
     }
 }
