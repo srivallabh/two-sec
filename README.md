@@ -21,6 +21,10 @@ Inspired by the idea behind one sec. This is original code and branding.
 
 Everything is stored on the phone in SharedPreferences. There's no network permission.
 
+## Download
+
+Get the latest APK from the [Releases page](https://github.com/srivallabh/two-sec/releases).
+
 ## Build
 
 You need **Android Studio** (Ladybug or newer) or a JDK 17+ with the Android SDK
