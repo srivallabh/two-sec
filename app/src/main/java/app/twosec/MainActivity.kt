@@ -20,6 +20,8 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         b = ActivityMainBinding.inflate(layoutInflater)
         setContentView(b.root)
+        fitSystemBars(b.root)
+        useToolbar(b.toolbar, showUp = false)
         prefs = Prefs(this)
 
         b.enableButton.setOnClickListener { explainAndOpenAccessibility() }

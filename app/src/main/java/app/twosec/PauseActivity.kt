@@ -23,6 +23,7 @@ class PauseActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         b = ActivityPauseBinding.inflate(layoutInflater)
         setContentView(b.root)
+        fitSystemBars(b.root)
         prefs = Prefs(this)
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {

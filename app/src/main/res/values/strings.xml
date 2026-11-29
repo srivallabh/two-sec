@@ -24,6 +24,13 @@
 
     <string name="pick_apps_title">Choose apps</string>
     <string name="search_apps">Search apps</string>
+    <string name="picker_no_results">No apps match your search.</string>
+    <string name="picker_confirm">Confirm</string>
+    <string name="picker_confirm_count">Confirm (%1$d)</string>
+    <string name="picker_cancel">Cancel</string>
+    <string name="picker_discard">Discard your changes to guarded apps?</string>
+    <string name="picker_discard_yes">Discard</string>
+    <string name="picker_keep_editing">Keep editing</string>
 
     <string name="settings_title">Settings</string>
     <string name="setting_pause">Pause length</string>

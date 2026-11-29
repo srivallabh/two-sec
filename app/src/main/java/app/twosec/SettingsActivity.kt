@@ -14,7 +14,8 @@ class SettingsActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         b = ActivitySettingsBinding.inflate(layoutInflater)
         setContentView(b.root)
-        supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        fitSystemBars(b.root)
+        useToolbar(b.toolbar, showUp = true)
         prefs = Prefs(this)
 
         // Pause length: 2 to 30 seconds.

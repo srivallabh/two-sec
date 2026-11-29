@@ -11,15 +11,29 @@ android {
         applicationId = "app.twosec"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.2.0"
+    }
+
+    // A fixed key checked into the repo, so every build (local or GitHub Actions) has the same
+    // signature and a new APK installs over the old one. Fine for sideloading only; use a
+    // private key if this ever goes to the Play Store.
+    signingConfigs {
+        create("sideload") {
+            storeFile = file("sideload.keystore")
+            storePassword = "twosec-sideload"
+            keyAlias = "twosec"
+            keyPassword = "twosec-sideload"
+        }
     }
 
     buildTypes {
+        debug {
+            signingConfig = signingConfigs.getByName("sideload")
+        }
         release {
             isMinifyEnabled = false
-            // Signed with the debug key so a release APK can be sideloaded without a keystore.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName("sideload")
         }
     }
     compileOptions {

@@ -11,7 +11,7 @@ Inspired by the idea behind one sec. This is original code and branding.
 
 | Feature | Where |
 | --- | --- |
-| Pick which apps to guard (search, chosen apps listed first) | `AppPickerActivity` |
+| Pick which apps to guard: search box, Confirm saves, Cancel discards | `AppPickerActivity` |
 | Notice when a guarded app opens (Accessibility Service, foreground-app changes only) | `InterceptService` |
 | Breathing pause: growing/shrinking circle, countdown, attempts-today count | `PauseActivity` |
 | "Open" only appears after the pause ends; Back always means skip | `PauseActivity` |
@@ -63,6 +63,12 @@ You can download it from the run's artifacts.
 
 Some phones (Xiaomi, Oppo, Samsung and others) stop background services to save battery.
 If the pause stops showing, set two-sec's battery use to *Unrestricted*.
+
+## Updating
+
+Every build is signed with the same key (`app/sideload.keystore`), so a new APK installs
+over the old one and keeps your settings. If you installed v0.1, uninstall it once first,
+because v0.1 was signed with a different key.
 
 ## How it works
 
