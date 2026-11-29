@@ -19,7 +19,9 @@ Inspired by the idea behind one sec. This is original code and branding.
 | Settings: pause length (2 to 30 s), unlock window (1 to 60 min), custom message | `SettingsActivity` |
 | Home screen: service status, today's stats, "take a break from guarding" switch | `MainActivity` |
 
-Everything is stored on the phone in SharedPreferences. There's no network permission.
+Everything is stored on the phone in SharedPreferences. The only network use is the update
+check: two-sec asks the GitHub Releases API for the latest release and downloads its APK.
+Nothing about you or your apps is sent anywhere.
 
 ## Download
 
@@ -70,9 +72,38 @@ If the pause stops showing, set two-sec's battery use to *Unrestricted*.
 
 ## Updating
 
+From v0.3.0, two-sec updates itself from this repository's
+[Releases page](https://github.com/srivallabh/two-sec/releases):
+
+- About once an hour while the phone is online (WorkManager), and whenever you open the app,
+  it asks GitHub for the latest release. If it's newer than the installed version, it
+  downloads the APK, checks its size and SHA-256, and hands it to Android's installer.
+- The first time, Android asks you to let two-sec **install unknown apps**. That permission
+  only lets two-sec install over itself, because Android rejects any APK not signed with
+  the same key.
+- On Android 12 and newer, with *Install updates automatically* on (Settings › Updates),
+  Android can let the app update itself with no prompt at all. Some phones still show one
+  "Update" confirmation; then you get a notification and one tap finishes it. On Android 8
+  to 11 that one tap is always needed. A sideloaded app can't do a fully silent install on
+  every phone; only app stores and device-owner apps can.
+- If the update can't install on its own, you get a notification "two-sec x.y.z is ready";
+  tapping it starts the update. The home screen also shows an *Update now* card.
+
+GitHub can't push to a phone directly, so "as soon as a release is out" means within about
+an hour, or right away when you open two-sec.
+
 Every build is signed with the same key (`app/sideload.keystore`), so a new APK installs
 over the old one and keeps your settings. If you installed v0.1, uninstall it once first,
-because v0.1 was signed with a different key.
+because v0.1 was signed with a different key. v0.2.0 has no updater, so install v0.3.0 by
+hand once; updates are automatic after that.
+
+### Publishing a release
+
+1. Bump `versionCode` and `versionName` in `app/build.gradle.kts` and merge to `main`.
+2. Either run **Actions › Release › Run workflow** with version `v<versionName>` (for example
+   `v0.3.1`), or publish a release under Releases with that tag.
+3. The *Release* workflow builds the signed APK and attaches it as `two-sec-<tag>.apk`. It
+   fails if the tag doesn't match `versionName`, since phones compare the two.
 
 ## How it works
 

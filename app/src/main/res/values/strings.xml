@@ -47,6 +47,28 @@
     <string name="pause_open">Open %1$s</string>
     <string name="pause_first_today">First time opening %1$s today.</string>
 
+    <string name="updates">Updates</string>
+    <string name="update_version">You have version %1$s.</string>
+    <string name="update_auto">Install updates automatically</string>
+    <string name="update_auto_help">two-sec checks GitHub for a new release about once an hour. Android may still ask you to tap Update to confirm.</string>
+    <string name="update_check">Check for updates</string>
+    <string name="update_checking">Checking…</string>
+    <string name="update_latest">You\'re on the latest version (%1$s).</string>
+    <string name="update_available">two-sec %1$s is available.</string>
+    <string name="update_install">Update now</string>
+    <string name="update_downloading">Downloading the update…</string>
+    <string name="update_installing">Installing %1$s. two-sec will close and update.</string>
+    <string name="update_failed">Update failed: %1$s</string>
+    <string name="update_check_failed">Couldn\'t reach GitHub. Try again when you\'re online.</string>
+    <string name="update_permission_title">Allow two-sec to install updates</string>
+    <string name="update_permission_body">On the next screen, turn on \"Allow from this source\". This lets two-sec install its own new versions. It can\'t install any other app.</string>
+    <string name="update_channel">App updates</string>
+    <string name="update_notify_title">two-sec %1$s is ready</string>
+    <string name="update_notify_body">Tap to update. Your settings stay as they are.</string>
+    <string name="update_confirm_title">Tap to finish updating two-sec</string>
+    <string name="update_confirm_body">Android needs you to confirm this update once.</string>
+    <string name="update_done_title">two-sec updated to %1$s</string>
+
     <plurals name="pause_attempts_today">
         <item quantity="one">You\'ve tried to open %2$s %1$d time today.</item>
         <item quantity="other">You\'ve tried to open %2$s %1$d times today.</item>
