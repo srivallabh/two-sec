@@ -37,10 +37,10 @@ jobs:
           distribution: temurin
           java-version: 17
       - uses: gradle/actions/setup-gradle@v4
-      - name: Build release APK
+      - name: Build release APK (sideload build, with self-update)
         run: |
-          ./gradlew assembleRelease --no-daemon
-          cp app/build/outputs/apk/release/app-release.apk "two-sec-${TAG}.apk"
+          ./gradlew assembleGithubRelease --no-daemon
+          cp app/build/outputs/apk/github/release/app-github-release.apk "two-sec-${TAG}.apk"
       - name: Create release
         if: github.event_name == 'workflow_dispatch'
         env:

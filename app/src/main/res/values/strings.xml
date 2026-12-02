@@ -19,8 +19,25 @@
     <string name="row_detail">Today: %1$d tries, %2$d skipped</string>
 
     <string name="a11y_dialog_title">Turn on the two-sec service</string>
-    <string name="a11y_dialog_body">On the next screen, open \"Installed apps\" or \"Downloaded apps\", pick two-sec, and turn it on.\n\nIf the switch is greyed out (Android 13 and newer), go to Settings › Apps › two-sec, tap the ⋮ menu, choose \"Allow restricted settings\", then try again.</string>
+    <string name="a11y_dialog_body">On the next screen, find two-sec (it may be under \"Installed apps\" or \"Downloaded apps\") and turn it on.</string>
     <string name="a11y_dialog_go">Open settings</string>
+
+    <!-- Prominent disclosure for the Accessibility API, shown before the user turns the service on. -->
+    <string name="disclosure_title">Before you turn on two-sec</string>
+    <string name="disclosure_intro">two-sec uses Android\'s Accessibility Service API. Please read how, then choose whether to allow it.</string>
+    <string name="disclosure_what_title">What two-sec sees</string>
+    <string name="disclosure_what_body">Each time you switch apps, Android tells two-sec the package name of the app that is now on screen (for example, com.example.socialapp).</string>
+    <string name="disclosure_why_title">Why it needs this</string>
+    <string name="disclosure_why_body">Only to notice when you open an app you chose to guard, so it can show a breathing pause before that app opens. It isn\'t used for anything else.</string>
+    <string name="disclosure_not_title">What it never does</string>
+    <string name="disclosure_not_body">It does not read text or anything else on your screen, see what you type, take actions or tap for you, or collect passwords, messages or contacts.</string>
+    <string name="disclosure_data_title">Where your data goes</string>
+    <string name="disclosure_data_body">Nowhere. The list of apps you guard and your daily counts are stored only on this phone. two-sec does not use the internet, has no ads or analytics, and shares nothing with anyone.</string>
+    <string name="disclosure_off_body">You can turn the service off at any time in Android\'s Accessibility settings. If you don\'t allow it, two-sec can\'t pause apps, but nothing else happens.</string>
+    <string name="disclosure_agree">Agree and continue</string>
+    <string name="disclosure_decline">No thanks</string>
+    <string name="privacy_policy">Privacy policy</string>
+    <string name="privacy_policy_url" translatable="false">https://srivallabh.github.io/two-sec/privacy/</string>
 
     <string name="pick_apps_title">Choose apps</string>
     <string name="search_apps">Search apps</string>
@@ -38,6 +55,8 @@
     <string name="setting_unlock">Stay open for</string>
     <string name="setting_unlock_help">After you choose to continue, the app won\'t pause again for this long.</string>
     <string name="setting_message">Pause message</string>
+    <string name="about">About</string>
+    <string name="about_version">two-sec version %1$s</string>
 
     <string name="pause_opening">Opening %1$s</string>
     <string name="pause_breathe_in">Breathe in</string>
@@ -48,26 +67,10 @@
     <string name="pause_first_today">First time opening %1$s today.</string>
 
     <string name="updates">Updates</string>
-    <string name="update_version">You have version %1$s.</string>
     <string name="update_auto">Install updates automatically</string>
     <string name="update_auto_help">two-sec checks GitHub for a new release about once an hour. Android may still ask you to tap Update to confirm.</string>
     <string name="update_check">Check for updates</string>
-    <string name="update_checking">Checking…</string>
-    <string name="update_latest">You\'re on the latest version (%1$s).</string>
-    <string name="update_available">two-sec %1$s is available.</string>
     <string name="update_install">Update now</string>
-    <string name="update_downloading">Downloading the update…</string>
-    <string name="update_installing">Installing %1$s. two-sec will close and update.</string>
-    <string name="update_failed">Update failed: %1$s</string>
-    <string name="update_check_failed">Couldn\'t reach GitHub. Try again when you\'re online.</string>
-    <string name="update_permission_title">Allow two-sec to install updates</string>
-    <string name="update_permission_body">On the next screen, turn on \"Allow from this source\". This lets two-sec install its own new versions. It can\'t install any other app.</string>
-    <string name="update_channel">App updates</string>
-    <string name="update_notify_title">two-sec %1$s is ready</string>
-    <string name="update_notify_body">Tap to update. Your settings stay as they are.</string>
-    <string name="update_confirm_title">Tap to finish updating two-sec</string>
-    <string name="update_confirm_body">Android needs you to confirm this update once.</string>
-    <string name="update_done_title">two-sec updated to %1$s</string>
 
     <plurals name="pause_attempts_today">
         <item quantity="one">You\'ve tried to open %2$s %1$d time today.</item>

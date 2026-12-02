@@ -1,4 +1,4 @@
-name: Build APK
+name: Build
 
 on:
   push:
@@ -15,17 +15,29 @@ jobs:
           distribution: temurin
           java-version: 17
       - uses: gradle/actions/setup-gradle@v4
-      - name: Build debug APK
-        run: ./gradlew assembleDebug --no-daemon
+      - name: Build sideload debug APK and Play release bundle
+        # The Play build is unsigned here (no upload key in CI); this checks that it compiles
+        # and shrinks with R8.
+        run: ./gradlew assembleGithubDebug assemblePlayRelease bundlePlayRelease --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: two-sec-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: app/build/outputs/apk/github/debug/app-github-debug.apk
+      - name: Check the Play build has no self-update permissions
+        run: |
+          AAPT2=$(ls $ANDROID_HOME/build-tools/*/aapt2 | tail -1)
+          APK=$(ls app/build/outputs/apk/play/release/*.apk | head -1)
+          $AAPT2 dump permissions "$APK" | tee play-permissions.txt
+          $AAPT2 dump badging "$APK" | grep -E "package:|sdkVersion|targetSdkVersion"
+          if grep -E "REQUEST_INSTALL_PACKAGES|UPDATE_PACKAGES_WITHOUT_USER_ACTION|INTERNET|QUERY_ALL_PACKAGES" play-permissions.txt; then
+            echo "::error::The Play build must not request these permissions"
+            exit 1
+          fi
       - name: Inspect APK
         run: |
           AAPT2=$(ls $ANDROID_HOME/build-tools/*/aapt2 | tail -1)
           APKSIGNER=$(ls $ANDROID_HOME/build-tools/*/apksigner | tail -1)
-          $AAPT2 dump badging app/build/outputs/apk/debug/app-debug.apk | grep -E "package:|sdkVersion|testOnly|native-code|application:" || true
-          $AAPT2 dump xmltree --file AndroidManifest.xml app/build/outputs/apk/debug/app-debug.apk | grep -i testOnly || echo "no testOnly flag"
-          $APKSIGNER verify --verbose app/build/outputs/apk/debug/app-debug.apk | head -8
-          ls -la app/build/outputs/apk/debug/
+          $AAPT2 dump badging app/build/outputs/apk/github/debug/app-github-debug.apk | grep -E "package:|sdkVersion|testOnly|native-code|application:" || true
+          $AAPT2 dump xmltree --file AndroidManifest.xml app/build/outputs/apk/github/debug/app-github-debug.apk | grep -i testOnly || echo "no testOnly flag"
+          $APKSIGNER verify --verbose app/build/outputs/apk/github/debug/app-github-debug.apk | head -8
+          ls -la app/build/outputs/apk/github/debug/ app/build/outputs/bundle/playRelease/
