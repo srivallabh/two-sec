@@ -31,7 +31,12 @@ class Prefs(context: Context) {
         get() = sp.getBoolean(KEY_PAUSED_ALL, false)
         set(value) = sp.edit().putBoolean(KEY_PAUSED_ALL, value).apply()
 
-    // --- Updates ----------------------------------------------------------------------------
+    /** Which version of the accessibility disclosure the user agreed to; 0 if none yet. */
+    var a11yConsentVersion: Int
+        get() = sp.getInt(KEY_A11Y_CONSENT, 0)
+        set(value) = sp.edit().putInt(KEY_A11Y_CONSENT, value).apply()
+
+    // --- Updates (GitHub build only) ----------------------------------------------------------------------------
 
     /** Install new versions from GitHub without asking first, where Android allows it. */
     var autoUpdate: Boolean
@@ -102,5 +107,6 @@ class Prefs(context: Context) {
         private const val KEY_NOTIFIED = "notified_tag"
         private const val KEY_AUTO_TRIED = "auto_tried_tag"
         private const val KEY_ASKED_NOTIF = "asked_notifications"
+        private const val KEY_A11Y_CONSENT = "a11y_consent_version"
     }
 }

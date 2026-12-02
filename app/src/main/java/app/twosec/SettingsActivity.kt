@@ -1,7 +1,6 @@
 package app.twosec
 
 import android.os.Bundle
-import android.view.View
 import android.widget.SeekBar
 import androidx.appcompat.app.AppCompatActivity
 import app.twosec.databinding.ActivitySettingsBinding
@@ -49,42 +48,21 @@ class SettingsActivity : AppCompatActivity() {
 
         b.messageInput.setText(prefs.message)
 
-        // Updates from GitHub releases.
-        b.versionText.text = getString(R.string.update_version, Updater.currentVersion)
-        b.autoUpdateSwitch.isChecked = prefs.autoUpdate
-        b.autoUpdateSwitch.setOnCheckedChangeListener { _, checked -> prefs.autoUpdate = checked }
-        b.checkUpdateButton.setOnClickListener { checkForUpdate() }
-    }
+        b.versionText.text = getString(R.string.about_version, BuildConfig.VERSION_NAME)
+        b.privacyButton.setOnClickListener { DisclosureActivity.openPrivacyPolicy(this) }
 
-    private fun checkForUpdate() {
-        showUpdateStatus(getString(R.string.update_checking))
-        b.checkUpdateButton.isEnabled = false
-        Updater.checkFromUi(this) { release, error ->
-            b.checkUpdateButton.isEnabled = true
-            when {
-                error != null -> showUpdateStatus(getString(R.string.update_check_failed))
-                release == null -> showUpdateStatus(getString(R.string.update_latest, Updater.currentVersion))
-                else -> {
-                    showUpdateStatus(getString(R.string.update_available, release.version))
-                    Updater.installFromUi(this) { text, _ -> showUpdateStatus(text) }
-                }
-            }
-        }
-    }
-
-    private fun showUpdateStatus(text: String) {
-        b.updateStatus.visibility = View.VISIBLE
-        b.updateStatus.text = text
+        // Updates from GitHub releases (sideload build only; Play updates the Play build).
+        UpdateHooks.onSettingsCreate(this, b)
     }
 
     override fun onResume() {
         super.onResume()
-        Updater.uiVisible = true
+        UpdateHooks.onSettingsResume()
     }
 
     override fun onPause() {
         super.onPause()
-        Updater.uiVisible = false
+        UpdateHooks.onScreenPause()
         prefs.message = b.messageInput.text?.toString().orEmpty()
     }
 

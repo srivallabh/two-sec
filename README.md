@@ -19,9 +19,21 @@ Inspired by the idea behind one sec. This is original code and branding.
 | Settings: pause length (2 to 30 s), unlock window (1 to 60 min), custom message | `SettingsActivity` |
 | Home screen: service status, today's stats, "take a break from guarding" switch | `MainActivity` |
 
-Everything is stored on the phone in SharedPreferences. The only network use is the update
-check: two-sec asks the GitHub Releases API for the latest release and downloads its APK.
-Nothing about you or your apps is sent anywhere.
+Everything is stored on the phone in SharedPreferences. Nothing about you or your apps is
+sent anywhere. See the [privacy policy](docs/privacy/index.md).
+
+## Two builds
+
+| Build | For | Updates | Permissions |
+| --- | --- | --- | --- |
+| `github` | Sideloaded APK from GitHub Releases | Updates itself from GitHub Releases | Internet, install packages, notifications |
+| `play` | Google Play (App Bundle) | Through Google Play | None besides the accessibility service |
+
+Play doesn't allow apps to update themselves, so the update code (`Updater`, `UpdateWorker`,
+`InstallResultReceiver`) lives in `app/src/github/` and the Play build gets a no-op
+`UpdateHooks` from `app/src/play/`. Both builds show an in-app disclosure
+(`DisclosureActivity`) before sending the user to turn on the accessibility service.
+Publishing steps are in [play/PUBLISHING.md](play/PUBLISHING.md).
 
 ## Download
 
@@ -30,7 +42,7 @@ Get the latest APK from the [Releases page](https://github.com/srivallabh/two-se
 ## Build
 
 You need **Android Studio** (Ladybug or newer) or a JDK 17+ with the Android SDK
-(platform 35, build-tools 34).
+(platform 36).
 
 **Android Studio:** File › Open, pick this folder, wait for Gradle sync, then
 Build › Build App Bundle(s) / APK(s) › Build APK(s).
@@ -38,8 +50,11 @@ Build › Build App Bundle(s) / APK(s) › Build APK(s).
 **Command line:**
 
 ```sh
-./gradlew assembleDebug
-# APK: app/build/outputs/apk/debug/app-debug.apk
+./gradlew assembleGithubDebug
+# APK: app/build/outputs/apk/github/debug/app-github-debug.apk
+
+./gradlew bundlePlayRelease   # needs keystore.properties with the Play upload key
+# Bundle: app/build/outputs/bundle/playRelease/app-play-release.aab
 ```
 
 If Gradle can't find the SDK, create `local.properties` with
@@ -54,7 +69,7 @@ You can download it from the run's artifacts.
    *Build number* 7 times), then turn on **USB debugging**.
 2. Plug the phone in and accept the prompt, then run:
    ```sh
-   adb install -r app/build/outputs/apk/debug/app-debug.apk
+   adb install -r app/build/outputs/apk/github/debug/app-github-debug.apk
    ```
    Or press ▶ Run in Android Studio with the phone selected.
    You can also copy the APK to the phone and open it, allowing "install unknown apps".
@@ -92,7 +107,7 @@ From v0.3.0, two-sec updates itself from this repository's
 GitHub can't push to a phone directly, so "as soon as a release is out" means within about
 an hour, or right away when you open two-sec.
 
-Every build is signed with the same key (`app/sideload.keystore`), so a new APK installs
+Every GitHub build is signed with the same key (`app/sideload.keystore`), so a new APK installs
 over the old one and keeps your settings. If you installed v0.1, uninstall it once first,
 because v0.1 was signed with a different key. v0.2.0 has no updater, so install v0.3.0 by
 hand once; updates are automatic after that.

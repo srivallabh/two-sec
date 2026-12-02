@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sideload (GitHub) build: overrides main strings that differ from the Play build. -->
+<resources>
+    <string name="a11y_dialog_body">On the next screen, open \"Installed apps\" or \"Downloaded apps\", pick two-sec, and turn it on.\n\nIf the switch is greyed out (Android 13 and newer), go to Settings › Apps › two-sec, tap the ⋮ menu, choose \"Allow restricted settings\", then try again.</string>
+    <string name="disclosure_data_body">Nowhere. The list of apps you guard and your daily counts are stored only on this phone. This build uses the internet only to check GitHub for new versions of two-sec. It has no ads or analytics and shares nothing with anyone.</string>
+</resources>
