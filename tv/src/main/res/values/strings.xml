@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">two-sec TV</string>
+    <string name="title">TV time</string>
+    <string name="allow">Allow usage access</string>
+    <string name="refresh">Refresh</string>
+    <string name="access_on">Counting from this TV\'s usage log. Nothing leaves the TV.</string>
+    <string name="need_access">two-sec TV needs Usage access to count TV time. Press the button, find two-sec TV in the list and turn it on.\n\nIf your TV has no Usage access page, run this from a computer with adb:\nadb shell appops set %1$s GET_USAGE_STATS allow</string>
+    <string name="no_settings_page">This TV has no Usage access page. From a computer with adb, run:\nadb shell appops set %1$s GET_USAGE_STATS allow</string>
+    <string name="today_line">Today: %1$s watching (screen on %2$s)</string>
+    <string name="week_title">Last 7 days</string>
+</resources>

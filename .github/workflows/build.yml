@@ -23,6 +23,21 @@ jobs:
         with:
           name: two-sec-debug-apk
           path: app/build/outputs/apk/github/debug/app-github-debug.apk
+      - name: Build and test the TV app
+        run: ./gradlew :tv:testDebugUnitTest :tv:assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: two-sec-tv-debug-apk
+          path: tv/build/outputs/apk/debug/tv-debug.apk
+      - name: Check the TV app has no network permission
+        run: |
+          AAPT2=$(ls $ANDROID_HOME/build-tools/*/aapt2 | tail -1)
+          $AAPT2 dump permissions tv/build/outputs/apk/debug/tv-debug.apk | tee tv-permissions.txt
+          $AAPT2 dump badging tv/build/outputs/apk/debug/tv-debug.apk | grep -E "package:|sdkVersion|leanback|banner" || true
+          if grep -E "INTERNET" tv-permissions.txt; then
+            echo "::error::The TV app must not use the network yet"
+            exit 1
+          fi
       - name: Check the Play build has no self-update permissions
         run: |
           AAPT2=$(ls $ANDROID_HOME/build-tools/*/aapt2 | tail -1)
