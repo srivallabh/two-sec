@@ -108,7 +108,12 @@ class SettingsActivity : AppCompatActivity() {
         }
         val name = StatsExport.displayName(this) ?: getString(R.string.export_this_file)
         val last = prefs.exportLastOk
-        b.exportStatus.text = when {
+        val where = when (StatsExport.place(this)) {
+            StatsExport.Place.DRIVE -> getString(R.string.export_where_drive)
+            StatsExport.Place.PHONE -> getString(R.string.export_where_phone)
+            else -> getString(R.string.export_where_other)
+        }
+        b.exportStatus.text = where + "\n" + when {
             prefs.exportError != null -> getString(R.string.export_failed, name)
             last == 0L -> getString(R.string.export_on_never, name)
             else -> getString(

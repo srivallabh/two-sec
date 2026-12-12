@@ -56,12 +56,15 @@
     <string name="setting_unlock_help">After you choose to continue, the app won\'t pause again for this long.</string>
     <string name="setting_message">Pause message</string>
     <string name="export_title">Daily stats file</string>
-    <string name="export_help">Keep a file of your daily counts up to date in a place you choose, such as Google Drive, so you can look at them elsewhere. two-sec writes the file on this phone and the app that owns the place (for example Drive) syncs it. Off until you choose a file.</string>
+    <string name="export_help">Keep a file of your daily counts up to date in a place you choose, such as Google Drive, so you can look at them elsewhere. two-sec writes the file on this phone and the app that owns the place (for example Drive) syncs it. Off until you choose a file. In the next screen, open the menu at the top left and pick Drive.</string>
     <string name="export_off">Off. Nothing is saved outside two-sec.</string>
     <string name="export_on">Saving to %1$s. Last saved %2$s.</string>
     <string name="export_on_never">Saving to %1$s. Not saved yet.</string>
     <string name="export_failed">Saving to %1$s didn\'t work last time. Try Save now, or choose the file again.</string>
     <string name="export_no_access">That place doesn\'t let two-sec keep saving there. Try another place, such as Google Drive.</string>
+    <string name="export_where_drive">The file is in Google Drive.</string>
+    <string name="export_where_phone">The file is on this phone, not in Google Drive. To use Drive, tap Change file, open the menu at the top left of the next screen and pick Drive.</string>
+    <string name="export_where_other">The file is in a place chosen in the file picker.</string>
     <string name="export_choose">Choose file</string>
     <string name="export_change">Change file</string>
     <string name="export_save_now">Save now</string>

@@ -97,6 +97,8 @@ object StatsExport {
                 context.contentResolver.openOutputStream(uri, "w")
             } catch (e: UnsupportedOperationException) {
                 context.contentResolver.openOutputStream(uri, "w")
+            } catch (e: java.io.FileNotFoundException) {
+                context.contentResolver.openOutputStream(uri, "w")
             }
             (out ?: error("no output stream")).use { it.write(bytes) }
             prefs.exportLastOk = System.currentTimeMillis()
@@ -160,6 +162,20 @@ object StatsExport {
             .put("unlock_minutes", prefs.unlockMinutes)
             .put("guarded_apps", guarded)
             .put("days", days)
+    }
+
+    /** Where the chosen file lives, from the storage app that owns it. */
+    enum class Place { DRIVE, PHONE, OTHER }
+
+    fun place(context: Context): Place? {
+        val authority = Prefs(context).exportUri?.let(Uri::parse)?.authority ?: return null
+        return when {
+            authority.startsWith("com.google.android.apps.docs") -> Place.DRIVE
+            authority == "com.android.externalstorage.documents" ||
+                authority == "com.android.providers.downloads.documents" ||
+                authority == "com.android.providers.media.documents" -> Place.PHONE
+            else -> Place.OTHER
+        }
     }
 
     /** The chosen file's name as the storage app shows it, or null. */
