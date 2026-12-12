@@ -44,6 +44,7 @@ class InterceptService : AccessibilityService() {
         lastLaunchAt = now
 
         prefs.recordAttempt(pkg)
+        StatsExport.requestSoon(this)
         startActivity(
             Intent(this, PauseActivity::class.java)
                 .putExtra(PauseActivity.EXTRA_PACKAGE, pkg)

@@ -36,6 +36,22 @@ class Prefs(context: Context) {
         get() = sp.getInt(KEY_A11Y_CONSENT, 0)
         set(value) = sp.edit().putInt(KEY_A11Y_CONSENT, value).apply()
 
+    // --- Optional stats file (see StatsExport) ---------------------------------------------
+
+    /** Document the user chose for the daily stats file, or null when it's off. */
+    var exportUri: String?
+        get() = sp.getString(KEY_EXPORT_URI, null)
+        set(value) = sp.edit().putString(KEY_EXPORT_URI, value).apply()
+
+    var exportLastOk: Long
+        get() = sp.getLong(KEY_EXPORT_LAST_OK, 0L)
+        set(value) = sp.edit().putLong(KEY_EXPORT_LAST_OK, value).apply()
+
+    /** Short reason the last write failed, or null if it worked. */
+    var exportError: String?
+        get() = sp.getString(KEY_EXPORT_ERROR, null)
+        set(value) = sp.edit().putString(KEY_EXPORT_ERROR, value).apply()
+
     // --- Updates (GitHub build only) ----------------------------------------------------------------------------
 
     /** Install new versions from GitHub without asking first, where Android allows it. */
@@ -84,6 +100,23 @@ class Prefs(context: Context) {
     fun totalAttemptsToday() = guardedApps.sumOf { attemptsToday(it) }
     fun totalGaveUpToday() = guardedApps.sumOf { gaveUpToday(it) }
 
+    /** Every daily counter kept so far: date -> package -> [paused, skipped]. Dates sorted. */
+    fun allDailyCounts(): Map<String, Map<String, IntArray>> {
+        val out = sortedMapOf<String, MutableMap<String, IntArray>>()
+        for ((key, value) in sp.all) {
+            if (value !is Int) continue
+            val parts = key.split(':', limit = 3)
+            if (parts.size != 3) continue
+            val index = when (parts[0]) {
+                "attempt" -> 0
+                "gaveup" -> 1
+                else -> continue
+            }
+            out.getOrPut(parts[1]) { mutableMapOf() }.getOrPut(parts[2]) { IntArray(2) }[index] = value
+        }
+        return out
+    }
+
     private fun bump(key: String): Int {
         val next = sp.getInt(key, 0) + 1
         sp.edit().putInt(key, next).apply()
@@ -108,5 +141,8 @@ class Prefs(context: Context) {
         private const val KEY_AUTO_TRIED = "auto_tried_tag"
         private const val KEY_ASKED_NOTIF = "asked_notifications"
         private const val KEY_A11Y_CONSENT = "a11y_consent_version"
+        private const val KEY_EXPORT_URI = "export_uri"
+        private const val KEY_EXPORT_LAST_OK = "export_last_ok"
+        private const val KEY_EXPORT_ERROR = "export_error"
     }
 }

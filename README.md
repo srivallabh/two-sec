@@ -18,9 +18,11 @@ Inspired by the idea behind one sec. This is original code and branding.
 | Unlock window: after you continue, that app won't pause again for N minutes | `Prefs.unlock` |
 | Settings: pause length (2 to 30 s), unlock window (1 to 60 min), custom message | `SettingsActivity` |
 | Home screen: service status, today's stats, "take a break from guarding" switch | `MainActivity` |
+| Optional daily stats file (JSON) kept up to date in a place you pick, such as Google Drive | `StatsExport` |
 
 Everything is stored on the phone in SharedPreferences. Nothing about you or your apps is
-sent anywhere. See the [privacy policy](docs/privacy/index.md).
+sent anywhere, unless you turn on the optional daily stats file in Settings, which keeps your
+counts in a file you choose (for example in Google Drive) through Android's file picker. See the [privacy policy](docs/privacy/index.md).
 
 ## Two builds
 

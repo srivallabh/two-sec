@@ -1,7 +1,11 @@
 package app.twosec
 
 import android.os.Bundle
+import android.text.format.DateUtils
+import android.view.View
 import android.widget.SeekBar
+import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import app.twosec.databinding.ActivitySettingsBinding
 
@@ -9,6 +13,17 @@ class SettingsActivity : AppCompatActivity() {
 
     private lateinit var b: ActivitySettingsBinding
     private lateinit var prefs: Prefs
+
+    private val chooseExportFile =
+        registerForActivityResult(ActivityResultContracts.CreateDocument(StatsExport.MIME)) { uri ->
+            if (uri == null) return@registerForActivityResult
+            if (StatsExport.onFileChosen(this, uri)) {
+                StatsExport.writeNow(this) { runOnUiThread { showExport() } }
+            } else {
+                Toast.makeText(this, R.string.export_no_access, Toast.LENGTH_LONG).show()
+            }
+            showExport()
+        }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -48,6 +63,21 @@ class SettingsActivity : AppCompatActivity() {
 
         b.messageInput.setText(prefs.message)
 
+        // Optional daily stats file, for example in Google Drive.
+        b.exportChooseButton.setOnClickListener { chooseExportFile.launch(StatsExport.FILE_NAME) }
+        b.exportSaveNowButton.setOnClickListener {
+            StatsExport.writeNow(this) { ok ->
+                runOnUiThread {
+                    showExport()
+                    if (ok) Toast.makeText(this, R.string.export_saved, Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
+        b.exportStopButton.setOnClickListener {
+            StatsExport.stop(this)
+            showExport()
+        }
+
         b.versionText.text = getString(R.string.about_version, BuildConfig.VERSION_NAME)
         b.privacyButton.setOnClickListener { DisclosureActivity.openPrivacyPolicy(this) }
 
@@ -57,6 +87,7 @@ class SettingsActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        showExport()
         UpdateHooks.onSettingsResume()
     }
 
@@ -64,6 +95,27 @@ class SettingsActivity : AppCompatActivity() {
         super.onPause()
         UpdateHooks.onScreenPause()
         prefs.message = b.messageInput.text?.toString().orEmpty()
+    }
+
+    private fun showExport() {
+        val on = StatsExport.isOn(this)
+        b.exportChooseButton.setText(if (on) R.string.export_change else R.string.export_choose)
+        b.exportSaveNowButton.visibility = if (on) View.VISIBLE else View.GONE
+        b.exportStopButton.visibility = if (on) View.VISIBLE else View.GONE
+        if (!on) {
+            b.exportStatus.setText(R.string.export_off)
+            return
+        }
+        val name = StatsExport.displayName(this) ?: getString(R.string.export_this_file)
+        val last = prefs.exportLastOk
+        b.exportStatus.text = when {
+            prefs.exportError != null -> getString(R.string.export_failed, name)
+            last == 0L -> getString(R.string.export_on_never, name)
+            else -> getString(
+                R.string.export_on, name,
+                DateUtils.getRelativeTimeSpanString(last, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS)
+            )
+        }
     }
 
     private fun showPause(secs: Int) {

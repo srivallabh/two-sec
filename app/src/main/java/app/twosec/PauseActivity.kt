@@ -107,6 +107,7 @@ class PauseActivity : AppCompatActivity() {
 
     private fun goBack() {
         prefs.recordGaveUp(pkg)
+        StatsExport.requestSoon(this)
         InterceptService.instance?.forgetForeground()
         startActivity(
             Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)

@@ -4,11 +4,12 @@ title: two-sec privacy policy
 
 # two-sec privacy policy
 
-_Effective 2 December 2026_
+_Effective 12 December 2026_
 
 two-sec is an Android app that shows a short pause before apps you choose to guard. This
 policy explains what the app accesses, why, and what happens to that information. In short:
-**two-sec does not collect, send or share any personal data.**
+**two-sec does not collect, send or share any personal data.** If you choose, it can keep a
+file of your own daily counts in a place you pick, such as your Google Drive.
 
 ## Accessibility service
 
@@ -41,10 +42,25 @@ two-sec stores these on your phone only, in the app's private storage:
 - daily counts of how many times you opened each guarded app and how many times you chose
   to skip it.
 
-This data never leaves your phone. two-sec has no account, no servers, no ads, no analytics
+This data stays on your phone unless you turn on the daily stats file (below). two-sec has no account, no servers, no ads, no analytics
 and no crash reporting. Android's own device backup may include this data if you have
 backup turned on; that is handled by Google under your Google account settings, not by
 two-sec. Uninstalling two-sec deletes all of it.
+
+## Daily stats file (optional, off by default)
+
+In Settings › Daily stats file you can choose a file, for example in Google Drive. While it is
+on, two-sec keeps that file up to date with:
+
+- the apps you guard (package name and app name) and your pause settings;
+- for each day, how many times each guarded app was paused and how many times you skipped it;
+- your phone's time zone and when the file was last written.
+
+two-sec writes the file through Android's file picker system. It does not upload anything
+itself: the app that owns the place you picked (such as the Google Drive app) stores or syncs
+the file under that app's own terms and your account with it. You can read, move or delete
+the file there at any time. Tap **Stop saving** to turn it off; two-sec then stops writing and
+gives up its access to the file, and the file itself stays where it is until you delete it.
 
 ## Network
 

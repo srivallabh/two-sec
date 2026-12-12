@@ -41,6 +41,7 @@ class MainActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         render()
+        StatsExport.requestSoon(this, delayMs = 2_000L)
         UpdateHooks.onHomeResume(this, b)
     }
 

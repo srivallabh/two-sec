@@ -2,7 +2,7 @@
 <resources>
     <string name="app_name">two-sec</string>
     <string name="service_label">two-sec app pause</string>
-    <string name="service_description">two-sec uses this to notice when you open an app you chose to guard, so it can show a short breathing pause first. It only reads which app is in front. It does not read screen content, and nothing leaves your phone.</string>
+    <string name="service_description">two-sec uses this to notice when you open an app you chose to guard, so it can show a short breathing pause first. It only reads which app is in front. It does not read screen content, and nothing leaves your phone unless you turn on the daily stats file in Settings.</string>
 
     <string name="status_on">Guard is on</string>
     <string name="status_on_body">Apps you choose below will pause before they open.</string>
@@ -32,7 +32,7 @@
     <string name="disclosure_not_title">What it never does</string>
     <string name="disclosure_not_body">It does not read text or anything else on your screen, see what you type, take actions or tap for you, or collect passwords, messages or contacts.</string>
     <string name="disclosure_data_title">Where your data goes</string>
-    <string name="disclosure_data_body">Nowhere. The list of apps you guard and your daily counts are stored only on this phone. two-sec does not use the internet, has no ads or analytics, and shares nothing with anyone.</string>
+    <string name="disclosure_data_body">Nowhere, unless you choose. The list of apps you guard and your daily counts are stored on this phone. If you turn on the daily stats file in Settings, two-sec also keeps those counts in a file at a place you pick, such as your Google Drive. two-sec has no ads or analytics and shares nothing with anyone else.</string>
     <string name="disclosure_off_body">You can turn the service off at any time in Android\'s Accessibility settings. If you don\'t allow it, two-sec can\'t pause apps, but nothing else happens.</string>
     <string name="disclosure_agree">Agree and continue</string>
     <string name="disclosure_decline">No thanks</string>
@@ -55,6 +55,19 @@
     <string name="setting_unlock">Stay open for</string>
     <string name="setting_unlock_help">After you choose to continue, the app won\'t pause again for this long.</string>
     <string name="setting_message">Pause message</string>
+    <string name="export_title">Daily stats file</string>
+    <string name="export_help">Keep a file of your daily counts up to date in a place you choose, such as Google Drive, so you can look at them elsewhere. two-sec writes the file on this phone and the app that owns the place (for example Drive) syncs it. Off until you choose a file.</string>
+    <string name="export_off">Off. Nothing is saved outside two-sec.</string>
+    <string name="export_on">Saving to %1$s. Last saved %2$s.</string>
+    <string name="export_on_never">Saving to %1$s. Not saved yet.</string>
+    <string name="export_failed">Saving to %1$s didn\'t work last time. Try Save now, or choose the file again.</string>
+    <string name="export_no_access">That place doesn\'t let two-sec keep saving there. Try another place, such as Google Drive.</string>
+    <string name="export_choose">Choose file</string>
+    <string name="export_change">Change file</string>
+    <string name="export_save_now">Save now</string>
+    <string name="export_stop">Stop saving</string>
+    <string name="export_saved">Saved</string>
+    <string name="export_this_file">the chosen file</string>
     <string name="about">About</string>
     <string name="about_version">two-sec version %1$s</string>
 
