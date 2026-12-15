@@ -19,6 +19,7 @@ Inspired by the idea behind one sec. This is original code and branding.
 | Settings: pause length (2 to 30 s), unlock window (1 to 60 min), custom message | `SettingsActivity` |
 | Home screen: service status, today's stats, "take a break from guarding" switch | `MainActivity` |
 | Optional daily stats file (JSON) kept up to date in a place you pick, such as Google Drive | `StatsExport` |
+| Optional meditation counting: times Headspace in front (screen-off time only while audio plays); a day counts once one session reaches 10 min; works during a break, never pauses Headspace | `MeditationTracker` |
 
 Everything is stored on the phone in SharedPreferences. Nothing about you or your apps is
 sent anywhere, unless you turn on the optional daily stats file in Settings, which keeps your

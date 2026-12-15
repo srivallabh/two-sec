@@ -14,11 +14,13 @@ import android.view.inputmethod.InputMethodManager
 class InterceptService : AccessibilityService() {
 
     private lateinit var prefs: Prefs
+    private var meditation: MeditationTracker? = null
     private var lastForeground: String? = null
     private var lastLaunchAt = 0L
 
     override fun onServiceConnected() {
         prefs = Prefs(this)
+        meditation = MeditationTracker(this, prefs)
         UpdateHooks.onServiceConnected(this)
     }
 
@@ -28,6 +30,10 @@ class InterceptService : AccessibilityService() {
 
         // Overlays such as the notification shade or keyboard do not count as switching apps.
         if (pkg in transientPackages()) return
+
+        // Meditation time is counted whether or not guarding is on a break.
+        meditation?.onForeground(pkg)
+
         if (pkg == packageName) return  // our own pause screen
 
         val previous = lastForeground
@@ -76,6 +82,8 @@ class InterceptService : AccessibilityService() {
     }
 
     override fun onDestroy() {
+        meditation?.end()
+        meditation = null
         instance = null
         super.onDestroy()
     }

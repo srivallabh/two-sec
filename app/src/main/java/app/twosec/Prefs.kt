@@ -52,6 +52,39 @@ class Prefs(context: Context) {
         get() = sp.getString(KEY_EXPORT_ERROR, null)
         set(value) = sp.edit().putString(KEY_EXPORT_ERROR, value).apply()
 
+    // --- Optional meditation tracking (see MeditationTracker) -------------------------------
+
+    /** Count time in Headspace and mark days as meditated. Off until turned on in Settings. */
+    var meditationTracking: Boolean
+        get() = sp.getBoolean(KEY_MEDITATION_ON, false)
+        set(value) = sp.edit().putBoolean(KEY_MEDITATION_ON, value).apply()
+
+    /** Adds [deltaMs] to [date]'s meditation time; [sessionMs] is the session's total so far. */
+    fun addMeditation(date: String, deltaMs: Long, sessionMs: Long) {
+        val total = sp.getLong(KEY_MED_MS + date, 0L) + deltaMs
+        val longest = maxOf(sp.getLong(KEY_MED_LONGEST + date, 0L), sessionMs)
+        sp.edit().putLong(KEY_MED_MS + date, total).putLong(KEY_MED_LONGEST + date, longest).apply()
+    }
+
+    fun meditationMsToday() = sp.getLong(KEY_MED_MS + today(), 0L)
+    fun meditationLongestMsToday() = sp.getLong(KEY_MED_LONGEST + today(), 0L)
+
+    /** Every day with meditation time: date -> [total ms, longest session ms]. Dates sorted. */
+    fun allMeditationDays(): Map<String, LongArray> {
+        val out = sortedMapOf<String, LongArray>()
+        for ((key, value) in sp.all) {
+            if (value !is Long) continue
+            val index = when {
+                key.startsWith(KEY_MED_MS) -> 0
+                key.startsWith(KEY_MED_LONGEST) -> 1
+                else -> continue
+            }
+            val date = key.substringAfter(':')
+            out.getOrPut(date) { LongArray(2) }[index] = value
+        }
+        return out
+    }
+
     // --- Updates (GitHub build only) ----------------------------------------------------------------------------
 
     /** Install new versions from GitHub without asking first, where Android allows it. */
@@ -90,7 +123,7 @@ class Prefs(context: Context) {
 
     // --- Daily counters -------------------------------------------------------------------
 
-    private fun today() = LocalDate.now().toString()
+    private fun today() = Companion.today()
 
     fun recordAttempt(pkg: String): Int = bump("attempt:${today()}:$pkg")
     fun recordGaveUp(pkg: String): Int = bump("gaveup:${today()}:$pkg")
@@ -124,6 +157,8 @@ class Prefs(context: Context) {
     }
 
     companion object {
+        fun today(): String = LocalDate.now().toString()
+
         const val DEFAULT_PAUSE_SECONDS = 6
         const val DEFAULT_UNLOCK_MINUTES = 5
         const val DEFAULT_MESSAGE = "Slow down. Breathe in, breathe out."
@@ -144,5 +179,8 @@ class Prefs(context: Context) {
         private const val KEY_EXPORT_URI = "export_uri"
         private const val KEY_EXPORT_LAST_OK = "export_last_ok"
         private const val KEY_EXPORT_ERROR = "export_error"
+        private const val KEY_MEDITATION_ON = "meditation_tracking"
+        private const val KEY_MED_MS = "meditation_ms:"
+        private const val KEY_MED_LONGEST = "meditation_longest_ms:"
     }
 }

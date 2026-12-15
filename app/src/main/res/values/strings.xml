@@ -2,7 +2,7 @@
 <resources>
     <string name="app_name">two-sec</string>
     <string name="service_label">two-sec app pause</string>
-    <string name="service_description">two-sec uses this to notice when you open an app you chose to guard, so it can show a short breathing pause first. It only reads which app is in front. It does not read screen content, and nothing leaves your phone unless you turn on the daily stats file in Settings.</string>
+    <string name="service_description">two-sec uses this to notice when you open an app you chose to guard, so it can show a short breathing pause first. If you turn on meditation counting in Settings, it also times how long Headspace stays in front. It only reads which app is in front. It does not read screen content, and nothing leaves your phone unless you turn on the daily stats file in Settings.</string>
 
     <string name="status_on">Guard is on</string>
     <string name="status_on_body">Apps you choose below will pause before they open.</string>
@@ -28,11 +28,11 @@
     <string name="disclosure_what_title">What two-sec sees</string>
     <string name="disclosure_what_body">Each time you switch apps, Android tells two-sec the package name of the app that is now on screen (for example, com.example.socialapp).</string>
     <string name="disclosure_why_title">Why it needs this</string>
-    <string name="disclosure_why_body">Only to notice when you open an app you chose to guard, so it can show a breathing pause before that app opens. It isn\'t used for anything else.</string>
+    <string name="disclosure_why_body">To notice when you open an app you chose to guard, so it can show a breathing pause before that app opens. If you turn on meditation counting in Settings (off by default), it also times how long Headspace stays on screen, to mark days you meditated. It isn\'t used for anything else.</string>
     <string name="disclosure_not_title">What it never does</string>
     <string name="disclosure_not_body">It does not read text or anything else on your screen, see what you type, take actions or tap for you, or collect passwords, messages or contacts.</string>
     <string name="disclosure_data_title">Where your data goes</string>
-    <string name="disclosure_data_body">Nowhere, unless you choose. The list of apps you guard and your daily counts are stored on this phone. If you turn on the daily stats file in Settings, two-sec also keeps those counts in a file at a place you pick, such as your Google Drive. two-sec has no ads or analytics and shares nothing with anyone else.</string>
+    <string name="disclosure_data_body">Nowhere, unless you choose. The list of apps you guard, your daily counts and, if you turn it on, your daily meditation minutes are stored on this phone. If you turn on the daily stats file in Settings, two-sec also keeps them in a file at a place you pick, such as your Google Drive. two-sec has no ads or analytics and shares nothing with anyone else.</string>
     <string name="disclosure_off_body">You can turn the service off at any time in Android\'s Accessibility settings. If you don\'t allow it, two-sec can\'t pause apps, but nothing else happens.</string>
     <string name="disclosure_agree">Agree and continue</string>
     <string name="disclosure_decline">No thanks</string>
@@ -71,6 +71,12 @@
     <string name="export_stop">Stop saving</string>
     <string name="export_saved">Saved</string>
     <string name="export_this_file">the chosen file</string>
+    <string name="meditation_title">Meditation</string>
+    <string name="meditation_switch">Count my Headspace meditation</string>
+    <string name="meditation_help">When this is on, two-sec times how long Headspace stays open. A day counts as meditated once Headspace has been open for 10 minutes in one go. Time with the screen locked counts while audio is playing. It works even while guarding is on a break, and Headspace is never paused. The minutes are kept on this phone, and in the daily stats file if that is on. Off by default.</string>
+    <string name="meditation_not_installed">Headspace isn\'t installed on this phone.</string>
+    <string name="meditation_today_done">Today: %1$d min in Headspace. Counted as meditated.</string>
+    <string name="meditation_today_not_yet">Today: %1$d min in Headspace. Not counted yet: one session needs 10 minutes.</string>
     <string name="about">About</string>
     <string name="about_version">two-sec version %1$s</string>
 

@@ -37,7 +37,8 @@ PRIVATE BY DESIGN
 
 ACCESSIBILITY SERVICE
 two-sec uses Android's Accessibility Service API only to notice which app comes to the
-front, so it can show the pause when you open an app you chose to guard. It does not read
+front, so it can show the pause when you open an app you chose to guard, and, if you turn on
+meditation counting in Settings, to time how long Headspace stays open. It does not read
 anything on your screen, does not see what you type, and collects no data. The app explains
 this and asks for your agreement before you turn the service on, and you can turn it off at
 any time in Android's settings.
@@ -83,7 +84,10 @@ Core functionality description (paste):
 > user opens a guarded app, two-sec shows a short breathing pause screen before the app
 > opens, and the user chooses to continue or go back. The AccessibilityService listens only
 > for TYPE_WINDOW_STATE_CHANGED events and reads only the package name of the app that comes
-> to the foreground, to detect when a guarded app is opened. canRetrieveWindowContent is
+> to the foreground, to detect when a guarded app is opened. If the user turns on the optional
+> meditation counting setting (off by default), the same foreground package changes are also
+> used to time how long the Headspace app stays in front, so a day can be marked as
+> meditated. canRetrieveWindowContent is
 > false: it does not read screen content, text or user input, and performs no actions. No
 > data leaves the device; the app has no internet permission. Android offers no other API
 > that lets an app react the moment another app is opened, which is the app's core feature.

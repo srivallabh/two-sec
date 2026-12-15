@@ -22,7 +22,7 @@ import java.time.ZoneId
 object StatsExport {
     const val FILE_NAME = "two-sec-stats.json"
     const val MIME = "application/json"
-    private const val FORMAT = 1
+    private const val FORMAT = 2
     private const val BATCH_DELAY_MS = 30_000L
 
     private val handler by lazy {
@@ -121,8 +121,14 @@ object StatsExport {
             }
         }
 
+        val counts = prefs.allDailyCounts()
+        val meditation = prefs.allMeditationDays()
+        val today = Prefs.today()
+        val dates = (counts.keys + meditation.keys).toSortedSet()
+        if (prefs.meditationTracking) dates += today
         val days = JSONArray()
-        for ((date, apps) in prefs.allDailyCounts()) {
+        for (date in dates) {
+            val apps = counts[date].orEmpty()
             val appRows = JSONArray()
             var paused = 0
             var skipped = 0
@@ -137,13 +143,25 @@ object StatsExport {
                         .put("skipped", c[1])
                 )
             }
-            days.put(
-                JSONObject()
-                    .put("date", date)
-                    .put("paused", paused)
-                    .put("skipped", skipped)
-                    .put("apps", appRows)
-            )
+            val day = JSONObject()
+                .put("date", date)
+                .put("paused", paused)
+                .put("skipped", skipped)
+                .put("apps", appRows)
+            // Only days with meditation time, plus today while tracking is on, get an entry.
+            val med = meditation[date]
+            if (med != null || (prefs.meditationTracking && date == today)) {
+                val total = med?.get(0) ?: 0L
+                val longest = med?.get(1) ?: 0L
+                day.put(
+                    "meditation",
+                    JSONObject()
+                        .put("minutes", total / 60_000L)
+                        .put("longest_session_minutes", longest / 60_000L)
+                        .put("done", longest >= MeditationTracker.DONE_AFTER_MS)
+                )
+            }
+            days.put(day)
         }
 
         val guarded = JSONArray()
@@ -161,6 +179,20 @@ object StatsExport {
             .put("pause_seconds", prefs.pauseSeconds)
             .put("unlock_minutes", prefs.unlockMinutes)
             .put("guarded_apps", guarded)
+            .put(
+                "meditation_tracking",
+                JSONObject()
+                    .put("on", prefs.meditationTracking)
+                    .put(
+                        "apps",
+                        JSONArray(
+                            MeditationTracker.MEDITATION_APPS.sorted().map {
+                                JSONObject().put("package", it).put("label", label(it))
+                            }
+                        )
+                    )
+                    .put("done_after_minutes", MeditationTracker.DONE_AFTER_MS / 60_000L)
+            )
             .put("days", days)
     }
 

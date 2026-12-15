@@ -78,6 +78,14 @@ class SettingsActivity : AppCompatActivity() {
             showExport()
         }
 
+        // Optional meditation counting (Headspace), off by default.
+        b.meditationSwitch.isChecked = prefs.meditationTracking
+        b.meditationSwitch.setOnCheckedChangeListener { _, checked ->
+            prefs.meditationTracking = checked
+            showMeditation()
+            StatsExport.requestSoon(this, delayMs = 2_000L)
+        }
+
         b.versionText.text = getString(R.string.about_version, BuildConfig.VERSION_NAME)
         b.privacyButton.setOnClickListener { DisclosureActivity.openPrivacyPolicy(this) }
 
@@ -88,6 +96,7 @@ class SettingsActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         showExport()
+        showMeditation()
         UpdateHooks.onSettingsResume()
     }
 
@@ -120,6 +129,29 @@ class SettingsActivity : AppCompatActivity() {
                 R.string.export_on, name,
                 DateUtils.getRelativeTimeSpanString(last, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS)
             )
+        }
+    }
+
+    private fun showMeditation() {
+        if (!prefs.meditationTracking) {
+            b.meditationStatus.visibility = View.GONE
+            return
+        }
+        b.meditationStatus.visibility = View.VISIBLE
+        val installed = MeditationTracker.MEDITATION_APPS.any {
+            try {
+                packageManager.getApplicationInfo(it, 0)
+                true
+            } catch (e: Exception) {
+                false
+            }
+        }
+        val minutes = (prefs.meditationMsToday() / 60_000L).toInt()
+        b.meditationStatus.text = when {
+            !installed -> getString(R.string.meditation_not_installed)
+            prefs.meditationLongestMsToday() >= MeditationTracker.DONE_AFTER_MS ->
+                getString(R.string.meditation_today_done, minutes)
+            else -> getString(R.string.meditation_today_not_yet, minutes)
         }
     }
 
