@@ -1,11 +1,14 @@
 package app.twosec
 
+import android.content.Intent
 import android.os.Bundle
+import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
 import android.widget.ImageView
+import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
@@ -14,6 +17,8 @@ import com.google.android.material.progressindicator.LinearProgressIndicator
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
+import java.time.format.TextStyle
+import java.util.Locale
 
 /** How often each guarded app was paused, and how often you went in or skipped it. */
 class StatsActivity : AppCompatActivity() {
@@ -31,6 +36,11 @@ class StatsActivity : AppCompatActivity() {
 
         b.rangeGroup.check(savedInstanceState?.getInt(STATE_RANGE, R.id.rangeWeek) ?: R.id.rangeWeek)
         b.rangeGroup.addOnButtonCheckedListener { _, _, isChecked -> if (isChecked) render() }
+        b.habitChooseButton.setOnClickListener {
+            startActivity(
+                Intent(this, AppPickerActivity::class.java).putExtra(AppPickerActivity.EXTRA_HABITS, true)
+            )
+        }
     }
 
     override fun onResume() {
@@ -51,6 +61,7 @@ class StatsActivity : AppCompatActivity() {
     }
 
     private fun render() {
+        renderHabits()
         val days = selectedDays()
         val usage = prefs.usage(days)
         val paused = usage.sumOf { it.paused }
@@ -100,6 +111,74 @@ class StatsActivity : AppCompatActivity() {
             }
             b.appList.addView(row)
         }
+    }
+
+    /** Apps you want to use more: today's minutes, the last 7 days, and the streak. */
+    private fun renderHabits() {
+        val goal = prefs.habitGoalMinutes
+        b.habitTitle.text = resources.getQuantityString(R.plurals.habit_title, goal, goal)
+        val apps = prefs.habitApps.map { pkg -> pkg to Apps.info(this, pkg) }
+            .sortedBy { (pkg, app) -> (app?.label ?: pkg).lowercase() }
+        b.habitEmpty.visibility = if (apps.isEmpty()) View.VISIBLE else View.GONE
+        b.habitEmpty.text = resources.getQuantityString(R.plurals.habit_empty, goal, goal)
+        b.habitChooseButton.setText(if (apps.isEmpty()) R.string.habit_choose else R.string.habit_change)
+
+        b.habitList.removeAllViews()
+        val inflater = LayoutInflater.from(this)
+        val today = LocalDate.now()
+        apps.forEach { (pkg, app) ->
+            val row = inflater.inflate(R.layout.row_habit, b.habitList, false)
+            row.findViewById<ImageView>(R.id.icon).setImageDrawable(app?.icon)
+            row.findViewById<TextView>(R.id.label).text = app?.label ?: pkg
+
+            val mins = prefs.habitSeconds(pkg, today) / 60
+            row.findViewById<TextView>(R.id.today).text =
+                if (prefs.habitMet(pkg, today)) getString(R.string.habit_today_done, mins)
+                else getString(R.string.habit_today_progress, mins, goal)
+            row.findViewById<LinearProgressIndicator>(R.id.todayBar).apply {
+                max = goal * 60
+                progress = prefs.habitSeconds(pkg, today).coerceAtMost(goal * 60)
+            }
+
+            val week = row.findViewById<LinearLayout>(R.id.week)
+            var met = 0
+            for (ago in 6 downTo 0) {
+                val day = today.minusDays(ago.toLong())
+                val done = prefs.habitMet(pkg, day)
+                if (done) met++
+                week.addView(dayDot(day, done))
+            }
+            val streak = prefs.habitStreak(pkg)
+            row.findViewById<TextView>(R.id.streak).text = getString(
+                R.string.habit_week_streak,
+                resources.getQuantityString(R.plurals.habit_days_of_week, met, met),
+                resources.getQuantityString(R.plurals.habit_streak, streak, streak),
+            )
+            b.habitList.addView(row)
+        }
+    }
+
+    private fun dayDot(day: LocalDate, done: Boolean): View {
+        val d = resources.displayMetrics.density
+        val column = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER_HORIZONTAL
+            layoutParams = LinearLayout.LayoutParams((28 * d).toInt(), LinearLayout.LayoutParams.WRAP_CONTENT)
+            contentDescription = getString(
+                if (done) R.string.habit_day_done else R.string.habit_day_missed,
+                day.dayOfWeek.getDisplayName(TextStyle.FULL, Locale.getDefault()),
+            )
+        }
+        column.addView(View(this).apply {
+            setBackgroundResource(if (done) R.drawable.habit_day_done else R.drawable.habit_day_missed)
+            layoutParams = LinearLayout.LayoutParams((14 * d).toInt(), (14 * d).toInt())
+        })
+        column.addView(TextView(this).apply {
+            text = day.dayOfWeek.getDisplayName(TextStyle.NARROW, Locale.getDefault())
+            setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_LabelSmall)
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+        })
+        return column
     }
 
     private fun percent(part: Int, whole: Int) = if (whole == 0) 0 else Math.round(part * 100f / whole)

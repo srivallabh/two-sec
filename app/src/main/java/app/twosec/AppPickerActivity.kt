@@ -17,8 +17,8 @@ import app.twosec.databinding.ActivityPickerBinding
 import java.util.concurrent.Executors
 
 /**
- * Lets you tick the apps to guard. Nothing is saved until you tap Confirm;
- * Cancel (or Back) leaves your guarded apps as they were.
+ * Lets you tick the apps to guard (or, with [EXTRA_HABITS], the habit apps to time).
+ * Nothing is saved until you tap Confirm; Cancel (or Back) leaves the list as it was.
  */
 class AppPickerActivity : AppCompatActivity() {
 
@@ -28,6 +28,7 @@ class AppPickerActivity : AppCompatActivity() {
     private val selected = mutableSetOf<String>()
     private var all: List<AppInfo> = emptyList()
     private val adapter = Adapter()
+    private val habits by lazy { intent.getBooleanExtra(EXTRA_HABITS, false) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -36,7 +37,8 @@ class AppPickerActivity : AppCompatActivity() {
         fitSystemBars(b.root)
         useToolbar(b.toolbar, showUp = true)
         prefs = Prefs(this)
-        original = prefs.guardedApps
+        if (habits) b.toolbar.setTitle(R.string.pick_habit_apps_title)
+        original = if (habits) prefs.habitApps else prefs.guardedApps
         selected += savedInstanceState?.getStringArrayList(STATE_SELECTED) ?: original
 
         b.list.layoutManager = LinearLayoutManager(this)
@@ -84,7 +86,7 @@ class AppPickerActivity : AppCompatActivity() {
     }
 
     private fun confirm() {
-        prefs.guardedApps = selected.toSet()
+        if (habits) prefs.habitApps = selected.toSet() else prefs.guardedApps = selected.toSet()
         finish()
     }
 
@@ -133,5 +135,6 @@ class AppPickerActivity : AppCompatActivity() {
 
     companion object {
         private const val STATE_SELECTED = "selected"
+        const val EXTRA_HABITS = "habits"
     }
 }

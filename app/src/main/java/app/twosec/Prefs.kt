@@ -2,7 +2,9 @@ package app.twosec
 
 import android.content.Context
 import android.content.SharedPreferences
+import java.time.Instant
 import java.time.LocalDate
+import java.time.ZoneId
 
 data class AppUsage(val packageName: String, val paused: Int, val opened: Int, val skipped: Int)
 
@@ -26,6 +28,16 @@ class Prefs(context: Context) {
     var unlockMinutes: Int
         get() = sp.getInt(KEY_UNLOCK, DEFAULT_UNLOCK_MINUTES)
         set(value) = sp.edit().putInt(KEY_UNLOCK, value).apply()
+
+    /** Apps you want to use more, like a meditation app. Time on screen in them is counted. */
+    var habitApps: Set<String>
+        get() = sp.getStringSet(KEY_HABIT_APPS, emptySet())!!.toSet()
+        set(value) = sp.edit().putStringSet(KEY_HABIT_APPS, value).apply()
+
+    /** Minutes a day in a habit app that count as a day done. */
+    var habitGoalMinutes: Int
+        get() = sp.getInt(KEY_HABIT_GOAL, DEFAULT_HABIT_GOAL_MINUTES)
+        set(value) = sp.edit().putInt(KEY_HABIT_GOAL, value).apply()
 
     var message: String
         get() = sp.getString(KEY_MESSAGE, null)?.takeIf { it.isNotBlank() } ?: DEFAULT_MESSAGE
@@ -106,6 +118,45 @@ class Prefs(context: Context) {
         return next
     }
 
+    // --- Habit time ----------------------------------------------------------------------
+    //
+    // Seconds on screen per day in each habit app, keyed "fg:<yyyy-MM-dd>:<package>". Kept for
+    // HABIT_HISTORY_DAYS so streaks can reach back; the KINDS counters above never see these.
+
+    /** Adds the time [pkg] was on screen from [startMs] to [endMs], split at midnight. */
+    fun addHabitTime(pkg: String, startMs: Long, endMs: Long) {
+        if (endMs <= startMs) return
+        val zone = ZoneId.systemDefault()
+        val edit = sp.edit()
+        var from = startMs
+        while (from < endMs) {
+            val day = Instant.ofEpochMilli(from).atZone(zone).toLocalDate()
+            val nextMidnight = day.plusDays(1).atStartOfDay(zone).toInstant().toEpochMilli()
+            val until = minOf(endMs, nextMidnight)
+            val key = "$KIND_HABIT:$day:$pkg"
+            val secs = ((until - from) / 1000).toInt()
+            if (secs > 0) edit.putInt(key, sp.getInt(key, 0) + secs)
+            from = until
+        }
+        edit.apply()
+    }
+
+    fun habitSeconds(pkg: String, day: LocalDate): Int = sp.getInt("$KIND_HABIT:$day:$pkg", 0)
+
+    fun habitMet(pkg: String, day: LocalDate) = habitSeconds(pkg, day) >= habitGoalMinutes * 60
+
+    /** Days in a row the goal was met, ending today, or yesterday if today isn't done yet. */
+    fun habitStreak(pkg: String): Int {
+        var day = LocalDate.now()
+        if (!habitMet(pkg, day)) day = day.minusDays(1)
+        var streak = 0
+        while (streak < HABIT_HISTORY_DAYS && habitMet(pkg, day)) {
+            streak++
+            day = day.minusDays(1)
+        }
+        return streak
+    }
+
     /** First day "Open" was counted; earlier days only know pauses and skips. */
     val openedCountedSince: LocalDate
         get() {
@@ -178,6 +229,11 @@ class Prefs(context: Context) {
             edit.remove(key)
         }
         totals.forEach { (k, v) -> edit.putInt(k, v) }
+        val habitCutoff = LocalDate.now().minusDays(HABIT_HISTORY_DAYS.toLong()).toString()
+        for (key in sp.all.keys) {
+            val parts = key.split(':', limit = 3)
+            if (parts.size == 3 && parts[0] == KIND_HABIT && parts[1] < habitCutoff) edit.remove(key)
+        }
         edit.putString(KEY_COMPACTED, today).apply()
         openedCountedSince  // starts the "Open" count on the first run of a version that has it
     }
@@ -195,12 +251,14 @@ class Prefs(context: Context) {
         }
     }
 
-    /** Deletes every counter, daily and all-time. Settings and guarded apps are kept. */
+    /** Deletes every counter, daily and all-time, and habit time. Settings and guarded apps are kept. */
     fun clearHistory() {
         val edit = sp.edit()
         for (key in sp.all.keys) {
             val head = key.substringBefore(':')
-            if (head in KINDS || head.removePrefix(TOTAL_PREFIX) in KINDS) edit.remove(key)
+            if (head in KINDS || head.removePrefix(TOTAL_PREFIX) in KINDS || head == KIND_HABIT) {
+                edit.remove(key)
+            }
         }
         edit.putString(KEY_OPENED_SINCE, today()).apply()
     }
@@ -221,6 +279,12 @@ class Prefs(context: Context) {
         // Order matches AppUsage / DayUsage fields: paused, opened, skipped.
         private val KINDS = listOf(KIND_ATTEMPT, KIND_OPENED, KIND_GAVE_UP)
         private const val TOTAL_PREFIX = "total_"
+        private const val KIND_HABIT = "fg"
+        const val DEFAULT_HABIT_GOAL_MINUTES = 5
+        /** Days of habit time kept, so a streak can be up to a year long. */
+        const val HABIT_HISTORY_DAYS = 366
+        private const val KEY_HABIT_APPS = "habit_apps"
+        private const val KEY_HABIT_GOAL = "habit_goal_minutes"
         private const val KEY_COMPACTED = "history_compacted_on"
         private const val KEY_OPENED_SINCE = "opened_counted_since"
 

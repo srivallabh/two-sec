@@ -2,7 +2,7 @@
 <resources>
     <string name="app_name">two-sec</string>
     <string name="service_label">two-sec app pause</string>
-    <string name="service_description">two-sec uses this to notice when you open an app you chose to guard, so it can show a short breathing pause first. It only reads which app is in front. It does not read screen content, and nothing leaves your phone.</string>
+    <string name="service_description">two-sec uses this to notice when you open an app you chose to guard, so it can show a short breathing pause first. It also times how long apps you pick as habits stay on screen. It only reads which app is in front. It does not read screen content, and nothing leaves your phone.</string>
 
     <string name="status_on">Guard is on</string>
     <string name="status_on_body">Apps you choose below will pause before they open.</string>
@@ -29,11 +29,11 @@
     <string name="disclosure_what_title">What two-sec sees</string>
     <string name="disclosure_what_body">Each time you switch apps, Android tells two-sec the package name of the app that is now on screen (for example, com.example.socialapp).</string>
     <string name="disclosure_why_title">Why it needs this</string>
-    <string name="disclosure_why_body">Only to notice when you open an app you chose to guard, so it can show a breathing pause before that app opens. It isn\'t used for anything else.</string>
+    <string name="disclosure_why_body">To notice when you open an app you chose to guard, so it can show a breathing pause before that app opens, and to time how long apps you chose as habits (like a meditation app) stay on screen. It isn\'t used for anything else.</string>
     <string name="disclosure_not_title">What it never does</string>
     <string name="disclosure_not_body">It does not read text or anything else on your screen, see what you type, take actions or tap for you, or collect passwords, messages or contacts.</string>
     <string name="disclosure_data_title">Where your data goes</string>
-    <string name="disclosure_data_body">Nowhere. The list of apps you guard and your daily counts are stored only on this phone. two-sec does not use the internet, has no ads or analytics, and shares nothing with anyone.</string>
+    <string name="disclosure_data_body">Nowhere. Your chosen apps, daily counts and habit minutes are stored only on this phone. two-sec does not use the internet, has no ads or analytics, and shares nothing with anyone.</string>
     <string name="disclosure_off_body">You can turn the service off at any time in Android\'s Accessibility settings. If you don\'t allow it, two-sec can\'t pause apps, but nothing else happens.</string>
     <string name="disclosure_agree">Agree and continue</string>
     <string name="disclosure_decline">No thanks</string>
@@ -56,9 +56,19 @@
     <string name="stats_by_app">By app</string>
     <string name="stats_row_detail">%1$s, %2$d went in, %3$d skipped</string>
     <string name="stats_empty">Nothing here yet. Stats appear after a guarded app is paused.</string>
+    <string name="habit_choose">Choose an app to build a habit with</string>
+    <string name="habit_change">Change habit apps</string>
+    <string name="habit_today_progress">Today: %1$d of %2$d min</string>
+    <string name="habit_today_done">Today: %1$d min, done</string>
+    <string name="habit_week_streak">%1$s · %2$s</string>
+    <string name="habit_day_done">%1$s: done</string>
+    <string name="habit_day_missed">%1$s: not done</string>
+    <string name="pick_habit_apps_title">Habit apps</string>
+    <string name="setting_habit">Daily habit goal</string>
+    <string name="setting_habit_help">Minutes a day in a habit app (for example a meditation app) that count as a day done. Only time with the screen on is counted.</string>
     <string name="stats_clear">Clear stats</string>
     <string name="stats_clear_title">Clear all stats?</string>
-    <string name="stats_clear_body">This deletes every count two-sec has kept on this phone. Your guarded apps and settings stay as they are.</string>
+    <string name="stats_clear_body">This deletes every count and habit minute two-sec has kept on this phone. Your guarded apps and settings stay as they are.</string>
     <string name="stats_clear_yes">Clear</string>
 
     <string name="pick_apps_title">Choose apps</string>
@@ -101,6 +111,22 @@
     <plurals name="stats_pauses">
         <item quantity="one">%d pause</item>
         <item quantity="other">%d pauses</item>
+    </plurals>
+    <plurals name="habit_title">
+        <item quantity="one">Daily habit: %d minute</item>
+        <item quantity="other">Daily habit: %d minutes</item>
+    </plurals>
+    <plurals name="habit_empty">
+        <item quantity="one">Pick an app you want to use more, like a meditation app. two-sec counts the days you spend at least %d minute in it.</item>
+        <item quantity="other">Pick an app you want to use more, like a meditation app. two-sec counts the days you spend at least %d minutes in it.</item>
+    </plurals>
+    <plurals name="habit_days_of_week">
+        <item quantity="one">%d of the last 7 days</item>
+        <item quantity="other">%d of the last 7 days</item>
+    </plurals>
+    <plurals name="habit_streak">
+        <item quantity="one">%d-day streak</item>
+        <item quantity="other">%d-day streak</item>
     </plurals>
     <plurals name="seconds">
         <item quantity="one">%d second</item>

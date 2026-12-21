@@ -19,6 +19,7 @@ Inspired by the idea behind one sec. This is original code and branding.
 | Settings: pause length (2 to 30 s), unlock window (1 to 60 min), custom message | `SettingsActivity` |
 | Home screen: service status, today's stats, "take a break from guarding" switch | `MainActivity` |
 | Stats: pauses, went in and skipped per app for today / 7 days / all time, 7-day chart | `StatsActivity` |
+| Habit apps: time on screen per day in apps you want to use more, daily goal (default 5 min), streak | `InterceptService`, `StatsActivity` |
 
 Everything is stored on the phone in SharedPreferences. Nothing about you or your apps is
 sent anywhere. See the [privacy policy](docs/privacy/index.md).
@@ -129,7 +130,9 @@ foreground app changes to a guarded one that isn't inside its unlock window, it 
 attempt and starts `PauseActivity` in its own task on top. Choosing **Open** starts an
 unlock window and relaunches the app. Choosing **I'll skip it** goes to the home screen.
 Each pause, open and skip bumps a per-day counter in `Prefs`; days older than 30 are
-folded into per-app all-time totals.
+folded into per-app all-time totals. For habit apps it also runs a clock while the app is
+in front and the screen is on and unlocked (screen on/off and unlock broadcasts), and saves
+seconds per day when the app leaves the foreground.
 
 ## Ideas for next versions
 
