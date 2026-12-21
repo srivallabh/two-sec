@@ -16,6 +16,7 @@
     <string name="no_apps">No apps chosen yet.</string>
     <string name="choose_apps">Choose apps</string>
     <string name="settings">Settings</string>
+    <string name="see_stats">See your stats</string>
     <string name="row_detail">Today: %1$d tries, %2$d skipped</string>
 
     <string name="a11y_dialog_title">Turn on the two-sec service</string>
@@ -38,6 +39,27 @@
     <string name="disclosure_decline">No thanks</string>
     <string name="privacy_policy">Privacy policy</string>
     <string name="privacy_policy_url" translatable="false">https://srivallabh.github.io/two-sec/privacy/</string>
+
+    <string name="stats_title">Your pauses</string>
+    <string name="stats_range_today">Today</string>
+    <string name="stats_range_week">7 days</string>
+    <string name="stats_range_all">All time</string>
+    <string name="stats_paused">Paused</string>
+    <string name="stats_opened">Went in</string>
+    <string name="stats_skipped">Skipped</string>
+    <string name="stats_summary">You skipped the app %1$d%% of the time.</string>
+    <string name="stats_summary_none">No pauses yet in this period.</string>
+    <string name="stats_chart_title">Last 7 days</string>
+    <string name="stats_chart_legend">Pauses each day. The darker part is how many you skipped.</string>
+    <string name="stats_chart_day">%1$s: %2$d paused, %3$d skipped</string>
+    <string name="stats_opened_since">\"Went in\" is counted from %1$s. Earlier pauses only show whether you skipped.</string>
+    <string name="stats_by_app">By app</string>
+    <string name="stats_row_detail">%1$s, %2$d went in, %3$d skipped</string>
+    <string name="stats_empty">Nothing here yet. Stats appear after a guarded app is paused.</string>
+    <string name="stats_clear">Clear stats</string>
+    <string name="stats_clear_title">Clear all stats?</string>
+    <string name="stats_clear_body">This deletes every count two-sec has kept on this phone. Your guarded apps and settings stay as they are.</string>
+    <string name="stats_clear_yes">Clear</string>
 
     <string name="pick_apps_title">Choose apps</string>
     <string name="search_apps">Search apps</string>
@@ -75,6 +97,10 @@
     <plurals name="pause_attempts_today">
         <item quantity="one">You\'ve tried to open %2$s %1$d time today.</item>
         <item quantity="other">You\'ve tried to open %2$s %1$d times today.</item>
+    </plurals>
+    <plurals name="stats_pauses">
+        <item quantity="one">%d pause</item>
+        <item quantity="other">%d pauses</item>
     </plurals>
     <plurals name="seconds">
         <item quantity="one">%d second</item>

@@ -18,6 +18,7 @@ Inspired by the idea behind one sec. This is original code and branding.
 | Unlock window: after you continue, that app won't pause again for N minutes | `Prefs.unlock` |
 | Settings: pause length (2 to 30 s), unlock window (1 to 60 min), custom message | `SettingsActivity` |
 | Home screen: service status, today's stats, "take a break from guarding" switch | `MainActivity` |
+| Stats: pauses, went in and skipped per app for today / 7 days / all time, 7-day chart | `StatsActivity` |
 
 Everything is stored on the phone in SharedPreferences. Nothing about you or your apps is
 sent anywhere. See the [privacy policy](docs/privacy/index.md).
@@ -127,6 +128,8 @@ last app in front and ignores the notification shade and keyboards. When the
 foreground app changes to a guarded one that isn't inside its unlock window, it logs an
 attempt and starts `PauseActivity` in its own task on top. Choosing **Open** starts an
 unlock window and relaunches the app. Choosing **I'll skip it** goes to the home screen.
+Each pause, open and skip bumps a per-day counter in `Prefs`; days older than 30 are
+folded into per-app all-time totals.
 
 ## Ideas for next versions
 
@@ -134,5 +137,4 @@ unlock window and relaunches the app. Choosing **I'll skip it** goes to the home
 - Delay that grows with each attempt in a day.
 - Ask "why are you opening this?" and log the answers.
 - Reminders after N minutes inside a guarded app.
-- Weekly stats chart.
 - Schedules (guard only during work hours).

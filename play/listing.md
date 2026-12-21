@@ -27,7 +27,8 @@ WHAT YOU CAN DO
 • Choose how long an app stays open after you decide to continue, so you aren't paused
   again a minute later.
 • Write your own pause message.
-• See today's opens and how many times you chose to skip.
+• See how often each app was paused, and how often you went in or skipped it, for today,
+  the last 7 days or all time.
 • Take a break from guarding with one switch.
 
 PRIVATE BY DESIGN
