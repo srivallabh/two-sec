@@ -117,6 +117,7 @@ class PauseActivity : AppCompatActivity() {
 
     private fun openApp() {
         prefs.unlock(pkg)
+        prefs.recordOpened(pkg)
         packageManager.getLaunchIntentForPackage(pkg)?.let {
             it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             startActivity(it)

@@ -27,6 +27,7 @@ class MainActivity : AppCompatActivity() {
 
         b.enableButton.setOnClickListener { explainAndOpenAccessibility() }
         b.chooseAppsButton.setOnClickListener { startActivity(Intent(this, AppPickerActivity::class.java)) }
+        b.statsButton.setOnClickListener { startActivity(Intent(this, StatsActivity::class.java)) }
         b.settingsButton.setOnClickListener { startActivity(Intent(this, SettingsActivity::class.java)) }
         b.pauseAllSwitch.setOnCheckedChangeListener { _, checked -> prefs.paused = checked }
 

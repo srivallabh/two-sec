@@ -27,7 +27,10 @@ WHAT YOU CAN DO
 • Choose how long an app stays open after you decide to continue, so you aren't paused
   again a minute later.
 • Write your own pause message.
-• See today's opens and how many times you chose to skip.
+• See how often each app was paused, and how often you went in or skipped it, for today,
+  the last 7 days or all time.
+• Build a good habit: pick an app you want to use more, like a meditation app, and see the
+  days you spent at least 5 minutes in it, with a streak.
 • Take a break from guarding with one switch.
 
 PRIVATE BY DESIGN
@@ -83,7 +86,8 @@ Core functionality description (paste):
 > user opens a guarded app, two-sec shows a short breathing pause screen before the app
 > opens, and the user chooses to continue or go back. The AccessibilityService listens only
 > for TYPE_WINDOW_STATE_CHANGED events and reads only the package name of the app that comes
-> to the foreground, to detect when a guarded app is opened. canRetrieveWindowContent is
+> to the foreground, to detect when a guarded app is opened, and to time how long apps the
+> user picked as habits (such as a meditation app) stay in the foreground. canRetrieveWindowContent is
 > false: it does not read screen content, text or user input, and performs no actions. No
 > data leaves the device; the app has no internet permission. Android offers no other API
 > that lets an app react the moment another app is opened, which is the app's core feature.

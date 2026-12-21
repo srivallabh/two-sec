@@ -4,7 +4,7 @@ title: two-sec privacy policy
 
 # two-sec privacy policy
 
-_Effective 2 December 2026_
+_Effective 21 December 2026_
 
 two-sec is an Android app that shows a short pause before apps you choose to guard. This
 policy explains what the app accesses, why, and what happens to that information. In short:
@@ -38,8 +38,13 @@ phone and is not stored or sent anywhere.
 two-sec stores these on your phone only, in the app's private storage:
 
 - the apps you chose to guard, and your settings (pause length, unlock time, pause message);
-- daily counts of how many times you opened each guarded app and how many times you chose
-  to skip it.
+- counts of how many times each guarded app was paused, how many times you went in and how
+  many times you chose to skip it. Counts are kept per day for 30 days, then added into
+  all-time totals;
+- for apps you pick as habits (for example a meditation app), how many seconds each day the
+  app was on screen, kept for one year.
+
+You can delete the counts and habit time at any time with **Clear stats** on the stats screen.
 
 This data never leaves your phone. two-sec has no account, no servers, no ads, no analytics
 and no crash reporting. Android's own device backup may include this data if you have

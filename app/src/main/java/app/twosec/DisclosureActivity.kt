@@ -46,7 +46,7 @@ class DisclosureActivity : AppCompatActivity() {
 
     companion object {
         /** Bump when the disclosure text changes in a way users should agree to again. */
-        const val CONSENT_VERSION = 1
+        const val CONSENT_VERSION = 2
 
         fun hasConsent(context: Context) = Prefs(context).a11yConsentVersion >= CONSENT_VERSION
 
